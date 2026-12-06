@@ -1,0 +1,215 @@
+{
+  "generated": true,
+  "products": [
+    {
+      "name": "Oak Platform Bed",
+      "slug": "oak-platform-bed",
+      "id": 1042,
+      "price": 289.0,
+      "category": "Bedroom Furniture"
+    },
+    {
+      "name": "Walnut Bedside Table",
+      "slug": "walnut-bedside-table",
+      "id": 1043,
+      "price": 89.0,
+      "category": "Bedroom Furniture"
+    },
+    {
+      "name": "Upholstered Storage Bed",
+      "slug": "upholstered-storage-bed",
+      "id": 1044,
+      "price": 349.0,
+      "category": "Bedroom Furniture"
+    },
+    {
+      "name": "Pine Bedroom Dresser",
+      "slug": "pine-bedroom-dresser",
+      "id": 1045,
+      "price": 219.0,
+      "category": "Bedroom Furniture"
+    },
+    {
+      "name": "Compact Wardrobe",
+      "slug": "compact-wardrobe",
+      "id": 1046,
+      "price": 399.0,
+      "category": "Bedroom Furniture"
+    },
+    {
+      "name": "Linen Accent Chair",
+      "slug": "linen-accent-chair",
+      "id": 1047,
+      "price": 159.0,
+      "category": "Living Room Furniture"
+    },
+    {
+      "name": "Three Seat Fabric Sofa",
+      "slug": "three-seat-fabric-sofa",
+      "id": 1048,
+      "price": 699.0,
+      "category": "Living Room Furniture"
+    },
+    {
+      "name": "Round Coffee Table",
+      "slug": "round-coffee-table",
+      "id": 1049,
+      "price": 129.0,
+      "category": "Living Room Furniture"
+    },
+    {
+      "name": "Low Media Console",
+      "slug": "low-media-console",
+      "id": 1050,
+      "price": 249.0,
+      "category": "Living Room Furniture"
+    },
+    {
+      "name": "Wooden Side Table",
+      "slug": "wooden-side-table",
+      "id": 1051,
+      "price": 79.0,
+      "category": "Living Room Furniture"
+    },
+    {
+      "name": "Extendable Dining Table",
+      "slug": "extendable-dining-table",
+      "id": 1052,
+      "price": 549.0,
+      "category": "Dining Furniture"
+    },
+    {
+      "name": "Solid Oak Dining Chair",
+      "slug": "solid-oak-dining-chair",
+      "id": 1053,
+      "price": 119.0,
+      "category": "Dining Furniture"
+    },
+    {
+      "name": "Six Seat Dining Set",
+      "slug": "six-seat-dining-set",
+      "id": 1054,
+      "price": 899.0,
+      "category": "Dining Furniture"
+    },
+    {
+      "name": "Round Bistro Table",
+      "slug": "round-bistro-table",
+      "id": 1055,
+      "price": 189.0,
+      "category": "Dining Furniture"
+    },
+    {
+      "name": "Upholstered Dining Bench",
+      "slug": "upholstered-dining-bench",
+      "id": 1056,
+      "price": 149.0,
+      "category": "Dining Furniture"
+    },
+    {
+      "name": "Writing Desk",
+      "slug": "writing-desk",
+      "id": 1057,
+      "price": 229.0,
+      "category": "Office Furniture"
+    },
+    {
+      "name": "Ergonomic Task Chair",
+      "slug": "ergonomic-task-chair",
+      "id": 1058,
+      "price": 199.0,
+      "category": "Office Furniture"
+    },
+    {
+      "name": "Two Drawer Office Desk",
+      "slug": "two-drawer-office-desk",
+      "id": 1059,
+      "price": 279.0,
+      "category": "Office Furniture"
+    },
+    {
+      "name": "Open Office Bookcase",
+      "slug": "open-office-bookcase",
+      "id": 1060,
+      "price": 169.0,
+      "category": "Office Furniture"
+    },
+    {
+      "name": "Compact Filing Cabinet",
+      "slug": "compact-filing-cabinet",
+      "id": 1061,
+      "price": 139.0,
+      "category": "Office Furniture"
+    },
+    {
+      "name": "Tall Storage Cabinet",
+      "slug": "tall-storage-cabinet",
+      "id": 1062,
+      "price": 319.0,
+      "category": "Storage Furniture"
+    },
+    {
+      "name": "Five Shelf Bookcase",
+      "slug": "five-shelf-bookcase",
+      "id": 1063,
+      "price": 149.0,
+      "category": "Storage Furniture"
+    },
+    {
+      "name": "Woven Storage Basket",
+      "slug": "woven-storage-basket",
+      "id": 1064,
+      "price": 39.0,
+      "category": "Storage Furniture"
+    },
+    {
+      "name": "Entryway Shoe Bench",
+      "slug": "entryway-shoe-bench",
+      "id": 1065,
+      "price": 119.0,
+      "category": "Storage Furniture"
+    },
+    {
+      "name": "Modular Wall Shelves",
+      "slug": "modular-wall-shelves",
+      "id": 1066,
+      "price": 99.0,
+      "category": "Storage Furniture"
+    },
+    {
+      "name": "Garden Lounge Chair",
+      "slug": "garden-lounge-chair",
+      "id": 1067,
+      "price": 179.0,
+      "category": "Outdoor Furniture"
+    },
+    {
+      "name": "Outdoor Dining Table",
+      "slug": "outdoor-dining-table",
+      "id": 1068,
+      "price": 429.0,
+      "category": "Outdoor Furniture"
+    },
+    {
+      "name": "Woven Patio Sofa",
+      "slug": "woven-patio-sofa",
+      "id": 1069,
+      "price": 599.0,
+      "category": "Outdoor Furniture"
+    },
+    {
+      "name": "Folding Balcony Set",
+      "slug": "folding-balcony-set",
+      "id": 1070,
+      "price": 229.0,
+      "category": "Outdoor Furniture"
+    },
+    {
+      "name": "Outdoor Storage Box",
+      "slug": "outdoor-storage-box",
+      "id": 1071,
+      "price": 129.0,
+      "category": "Outdoor Furniture"
+    }
+  ]
+}

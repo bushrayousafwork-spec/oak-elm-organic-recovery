@@ -1,0 +1,51 @@
+﻿page_type,page_name,old_url,new_url
+homepage,Home,/index.php?section=home&source=legacy,/
+category,Bedroom Furniture,/Furniture.aspx?CategoryID=1&Sort=popular,/categories/bedroom-furniture/
+category,Living Room Furniture,/catalog/list.php?cat=2&view=all,/categories/living-room-furniture/
+category,Dining Furniture,/Shop/DINING-FURNITURE/,/categories/dining-furniture/
+category,Office Furniture,/department.asp?dept=04,/categories/office-furniture/
+category,Storage Furniture,/Furniture/storage-furniture/?ref=nav,/categories/storage-furniture/
+category,Outdoor Furniture,/browse.php?section=furniture&group=6,/categories/outdoor-furniture/
+product,Oak Platform Bed,/product-detail.asp?ID=1042&ref=category,/products/oak-platform-bed/
+product,Walnut Bedside Table,/Products/Item1043/,/products/walnut-bedside-table/
+product,Upholstered Storage Bed,/shop/product.php?product_id=1044,/products/upholstered-storage-bed/
+product,Pine Bedroom Dresser,/Furniture/Products/PINE-BEDROOM-DRESSER.HTML,/products/pine-bedroom-dresser/
+product,Compact Wardrobe,/product.aspx?sku=OE-1046,/products/compact-wardrobe/
+product,Linen Accent Chair,/product-detail.asp?ID=1047&ref=category,/products/linen-accent-chair/
+product,Three Seat Fabric Sofa,/Products/Item1048/,/products/three-seat-fabric-sofa/
+product,Round Coffee Table,/shop/product.php?product_id=1049,/products/round-coffee-table/
+product,Low Media Console,/Furniture/Products/LOW-MEDIA-CONSOLE.HTML,/products/low-media-console/
+product,Wooden Side Table,/product.aspx?sku=OE-1051,/products/wooden-side-table/
+product,Extendable Dining Table,/product-detail.asp?ID=1052&ref=category,/products/extendable-dining-table/
+product,Solid Oak Dining Chair,/Products/Item1053/,/products/solid-oak-dining-chair/
+product,Six Seat Dining Set,/shop/product.php?product_id=1054,/products/six-seat-dining-set/
+product,Round Bistro Table,/Furniture/Products/ROUND-BISTRO-TABLE.HTML,/products/round-bistro-table/
+product,Upholstered Dining Bench,/product.aspx?sku=OE-1056,/products/upholstered-dining-bench/
+product,Writing Desk,/product-detail.asp?ID=1057&ref=category,/products/writing-desk/
+product,Ergonomic Task Chair,/Products/Item1058/,/products/ergonomic-task-chair/
+product,Two Drawer Office Desk,/shop/product.php?product_id=1059,/products/two-drawer-office-desk/
+product,Open Office Bookcase,/Furniture/Products/OPEN-OFFICE-BOOKCASE.HTML,/products/open-office-bookcase/
+product,Compact Filing Cabinet,/product.aspx?sku=OE-1061,/products/compact-filing-cabinet/
+product,Tall Storage Cabinet,/product-detail.asp?ID=1062&ref=category,/products/tall-storage-cabinet/
+product,Five Shelf Bookcase,/Products/Item1063/,/products/five-shelf-bookcase/
+product,Woven Storage Basket,/shop/product.php?product_id=1064,/products/woven-storage-basket/
+product,Entryway Shoe Bench,/Furniture/Products/ENTRYWAY-SHOE-BENCH.HTML,/products/entryway-shoe-bench/
+product,Modular Wall Shelves,/product.aspx?sku=OE-1066,/products/modular-wall-shelves/
+product,Garden Lounge Chair,/product-detail.asp?ID=1067&ref=category,/products/garden-lounge-chair/
+product,Outdoor Dining Table,/Products/Item1068/,/products/outdoor-dining-table/
+product,Woven Patio Sofa,/shop/product.php?product_id=1069,/products/woven-patio-sofa/
+product,Folding Balcony Set,/Furniture/Products/FOLDING-BALCONY-SET.HTML,/products/folding-balcony-set/
+product,Outdoor Storage Box,/product.aspx?sku=OE-1071,/products/outdoor-storage-box/
+blog,How to Choose a Bed Frame,/Blog/how-to-choose-a-bed-frame.html,/blog/how-to-choose-a-bed-frame/
+blog,Small Bedroom Storage Ideas,/articles.php?post=221&category=home,/blog/small-bedroom-storage-ideas/
+blog,A Simple Guide to Sofa Fabrics,/Journal/GUIDE-TO-SOFA-FABRICS/,/blog/guide-to-sofa-fabrics/
+blog,How to Style a Coffee Table,/blog-post.asp?id=223,/blog/style-a-coffee-table/
+blog,Choosing the Right Dining Table Size,/Blog/dining-table-size-guide.html,/blog/dining-table-size-guide/
+blog,Oak Furniture Care Basics,/articles.php?post=225&category=home,/blog/oak-furniture-care-basics/
+blog,Setting Up a Comfortable Home Office,/Journal/COMFORTABLE-HOME-OFFICE/,/blog/comfortable-home-office/
+blog,Bookcase Styling for Beginners,/blog-post.asp?id=227,/blog/bookcase-styling-beginners/
+blog,Entryway Storage That Works,/Blog/practical-entryway-storage.html,/blog/practical-entryway-storage/
+blog,Making a Small Patio Feel Welcoming,/articles.php?post=229&category=home,/blog/small-patio-furniture-guide/
+blog,Wood Finishes Explained,/Journal/WOOD-FINISHES-EXPLAINED/,/blog/wood-finishes-explained/
+blog,How to Measure a Room Before Buying,/blog-post.asp?id=231,/blog/measure-room-before-buying/
+blog,Furniture Layout Tips for Open Spaces,/Blog/open-plan-furniture-layout.html,/blog/open-plan-furniture-layout/

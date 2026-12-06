@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE_DIR = ROOT / "docs"
 MAP_FILE = ROOT / "url-map.csv"
 SUMMARY_FILE = ROOT / "generation-summary.txt"
-SITE_BASE = "https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPOSITORY"
+SITE_BASE = "https://oak-elm-organic-recovery.vercel.app"
 
 CATEGORIES = [
     ("Bedroom Furniture", "bedroom-furniture", "Furniture designed for calm, practical bedrooms."),
@@ -284,8 +284,7 @@ def main() -> None:
         f"URL map rows (excluding header): {len(url_rows)}",
         "Sitemap: docs/sitemap.xml",
         "Website output: docs/",
-        "Important: replace SITE_BASE in the script with the final GitHub Pages URL before deployment.",
-        "Traffic baseline will be recorded separately before any migration-recovery changes.",
+        "Hosting: Vercel. Canonical URLs and sitemap use the final Vercel domain.",
     ]
     SUMMARY_FILE.write_text("\n".join(summary) + "\n", encoding="utf-8")
 
