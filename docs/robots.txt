@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oak-elm-organic-recovery.vercel.app/sitemap.xml
