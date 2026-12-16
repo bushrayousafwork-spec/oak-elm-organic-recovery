@@ -1,184 +1,100 @@
-Oak & Elm Furniture – SEO Migration Diagnosis
+Task 2 – SEO Migration Diagnosis
 
 Project: Organic Recovery Plan for a Simulated Furniture Store After a Migration
 Website: https://oak-elm-organic-recovery.vercel.app/
-Audit Date: December 2026
-Crawl Tool: Screaming Frog SEO Spider 25.2
+Audit Date: 16 December 2026
+Crawl Tool: Screaming Frog SEO Spider v25.2
 
-1. Audit Objective
+1. Project Scope
 
-The purpose of this audit is to identify missing pages, HTTP error pages, URL mismatches and orphan pages following the simulated website migration.
+Oak & Elm Furniture is a fictional furniture e-commerce website created for SEO migration recovery practice.
 
-The live website is treated as the source of truth. Crawl findings are verified against the actual pages before being classified as issues.
+The project uses simulated data. No original client website, legacy domain, or client account exists.
 
-2. Audit Scope
+The audit covers:
 
-- XML sitemap URLs: 50
-- Standard Spider crawl HTML URLs: 38
-- Sitemap-based audit and All Inlinks export using Screaming Frog 25.2
-- Old-to-new URL migration map containing 50 URL mappings
-- List Mode crawl of all 50 legacy URLs
-- Browser verification of all 50 legacy URLs
-- Live page status, indexability and canonical checks
+- Comparison of 50 mapped new URLs against the XML sitemap.
+- Standard Spider crawl discovery.
+- Testing of constructed legacy URL paths on the current Vercel host.
+- Internal link and orphan-page analysis.
 
-3. Executive Summary
+2. URL Map and Sitemap Comparison
 
-Finding Category| Count| Status
-Orphan blog pages| 12| Verified
-Confirmed missing new pages| 0| Verified
-Legacy URLs returning 404| 33| Browser verified
-Legacy URLs returning 403| 17| Browser verified
-Legacy URLs without redirects| 50| Verified
-Total legacy URLs tested| 50| Complete
+Metric| Result
+Total mapped new URLs| 50
+Sitemap URLs| 50
+New URLs matching sitemap| 50
+New URL mismatches| 0
+Missing new destination URLs| 0
 
-Important: The 50 error responses and 50 missing-redirect findings refer to the same set of legacy URLs. They are different diagnostic measurements, not 100 unique URLs.
+All 50 full new URLs generated from the "URL_Map" tab matched the URLs in the "sitemap" tab.
 
-4. Finding 1 – Orphan Blog Pages
+Diagnosis: No URL mapping mismatch or missing mapped destination was identified.
 
-Affected pages: 12 out of 50 sitemap URLs (24%).
+Evidence: "URL_Map" columns I and J, compared with "sitemap" column A.
 
-Evidence
+3. Standard Crawl and Orphan Pages
 
-- All 12 URLs are included in the XML sitemap.
-- All 12 pages return HTTP 200 OK.
-- All 12 pages are marked Indexable.
-- All 12 have self-referencing canonical URLs.
-- Each URL returned zero matching destination records in the Screaming Frog 25.2 All Inlinks export.
-- The Journal page does not link to any of these 12 articles.
+The standard Spider crawl discovered 38 HTML URLs, compared with 50 URLs in the sitemap.
 
-Affected URLs
+Further checks identified 12 sitemap URLs that were not discovered by the standard Spider crawl.
 
-1. https://oak-elm-organic-recovery.vercel.app/blog/comfortable-home-office/
-2. https://oak-elm-organic-recovery.vercel.app/blog/guide-to-sofa-fabrics/
-3. https://oak-elm-organic-recovery.vercel.app/blog/dining-table-size-guide/
-4. https://oak-elm-organic-recovery.vercel.app/blog/bookcase-styling-beginners/
-5. https://oak-elm-organic-recovery.vercel.app/blog/measure-room-before-buying/
-6. https://oak-elm-organic-recovery.vercel.app/blog/oak-furniture-care-basics/
-7. https://oak-elm-organic-recovery.vercel.app/blog/open-plan-furniture-layout/
-8. https://oak-elm-organic-recovery.vercel.app/blog/practical-entryway-storage/
-9. https://oak-elm-organic-recovery.vercel.app/blog/small-bedroom-storage-ideas/
-10. https://oak-elm-organic-recovery.vercel.app/blog/small-patio-furniture-guide/
-11. https://oak-elm-organic-recovery.vercel.app/blog/style-a-coffee-table/
-12. https://oak-elm-organic-recovery.vercel.app/blog/wood-finishes-explained/
+All 12 pages were manually checked and found to be:
 
-Diagnosis
+- Live and returning HTTP 200.
+- Indexable.
+- Self-referencing canonical.
+- Included in the XML sitemap.
+- Without incoming internal links in the All Inlinks export.
 
-These 12 blog pages are accessible and indexable, but no incoming internal links were recorded for them in the audited All Inlinks export. They are classified as orphan pages based on the available crawl evidence.
+Diagnosis: These 12 pages are orphan blog pages, not missing or broken destination pages.
 
-Recommended Action
+They represent 24% of the 50 sitemap URLs.
 
-Add relevant contextual internal links from the Journal page and related blog or category pages. Re-crawl the website after implementation to confirm that incoming internal links are discovered.
+Evidence: "Internal_38", "Orphan_Audit", and the All Inlinks exports.
 
-5. Finding 2 – Missing Pages
+4. Constructed Legacy URL Test
 
-Confirmed missing new pages: 0.
+The URL map contains 50 simulated legacy URL paths. Since no original legacy domain exists, these paths were tested by appending them to the current Vercel domain.
 
-Evidence
+The current-host List Mode test returned:
 
-- The XML sitemap contains 50 expected new URLs.
-- The standard Spider crawl discovered 38 HTML URLs.
-- The remaining 12 URLs were investigated separately.
-- All 12 were manually opened and returned HTTP 200 OK.
-- All 12 were included in the sitemap and marked Indexable.
+Test Result| Count
+Constructed legacy URLs tested| 50
+HTTP 404 responses| 33
+HTTP 403 responses| 17
+HTTP 3xx redirects observed| 0
 
-Diagnosis
+The 33 HTTP 404 responses indicate that those constructed paths were not found on the current host.
 
-No confirmed missing new destination pages were identified among the 50 mapped URLs.
+The 17 HTTP 403 responses indicate that the current host refused those requests. A server or crawler restriction cannot be ruled out.
 
-The 12 URLs absent from the standard Spider crawl are orphan pages, not missing pages.
+Important scope limitation: These results describe responses from the current Vercel host only. They do not establish the redirect behaviour of an original legacy website. No original legacy host was available for testing.
 
-6. Finding 3 – HTTP Error Pages
+Therefore, the 33 HTTP 404 and 17 HTTP 403 responses are reported separately and are not treated as confirmed migration failures.
 
-Total legacy URLs returning HTTP errors: 50.
+Evidence: "Crawl_Export" tab, Address and Status Code columns.
 
-The 50 legacy URLs from the URL migration map were tested using Screaming Frog List Mode in version 25.2. All 50 URLs were also opened individually in a browser to verify their responses.
+5. Current Website HTTP Status
 
-Results
+The standard Spider crawl identified 38 HTML URLs, all returning successful 2xx responses. The 12 additional sitemap pages were also manually checked and returned HTTP 200.
 
-HTTP Status| Count| Browser Result
-404 Not Found| 33| Page does not exist
-403 Forbidden| 17| This request was blocked
-Total| 50| Verified
+No current-site HTTP error was identified in these checks.
 
-Evidence
+6. Final Diagnosis and Recommendation
 
-- Screaming Frog List Mode crawl export.
-- Address and Status Code records in the Crawl_Export worksheet.
-- Individual browser verification of all 50 URLs.
-- No 3xx redirect responses were recorded.
+The audit confirmed the following:
 
-Diagnosis
+1. All 50 mapped new URLs match the XML sitemap.
+2. No new URL mismatch was identified.
+3. No missing mapped new destination was identified.
+4. Twelve live blog pages are orphan pages with no incoming internal links.
+5. The constructed legacy URL test returned 33 HTTP 404 and 17 HTTP 403 responses on the current Vercel host. These results cannot confirm historical migration redirect failures.
 
-33 legacy URLs return HTTP 404 Not Found, while 17 return HTTP 403 Forbidden.
+Primary recommendation: Add relevant contextual internal links to the 12 orphan blog pages from suitable category pages, journal pages, and related content.
 
-The 404 responses indicate that the requested legacy paths do not exist on the current deployment. The 403 responses indicate that requests to those URLs are blocked.
+7. Supporting Workbook and Evidence
 
-These findings apply to the tested legacy URL set, not to the 50 mapped new destination pages.
+The supporting Google Sheets workbook contains the URL map, sitemap comparison, crawl exports, orphan-page audit, flagged gaps, missing-page checks, and audit summary.
 
-7. Finding 4 – URL Mismatches and Missing Redirects
-
-Affected legacy URL mappings: 50 out of 50.
-
-Evidence
-
-- The URL_Map worksheet contains 50 old-to-new URL mappings.
-- All 50 legacy URLs were tested in Screaming Frog List Mode.
-- All 50 were individually checked in a browser.
-- 33 legacy URLs returned HTTP 404.
-- 17 legacy URLs returned HTTP 403.
-- No 3xx redirect responses were recorded.
-- The Redirect URL field was blank for all 50 tested URLs.
-- The mapped new destination URLs were verified separately as existing pages.
-
-Diagnosis
-
-None of the 50 tested legacy URLs redirected to its corresponding mapped new destination.
-
-This represents a missing-redirect issue across the tested legacy URL set. The expected new destination URLs exist, but requests to their corresponding legacy URLs do not reach those destinations through redirects.
-
-Recommended Action
-
-Implement appropriate permanent redirects from each legacy URL to its corresponding new destination URL.
-
-After implementation, re-test the old URLs using Screaming Frog List Mode and confirm that each returns the expected 301 redirect and reaches the correct destination.
-
-8. Evidence and Deliverables
-
-The audit evidence is maintained in the project spreadsheet and repository.
-
-- URL_Map worksheet: 50 old-to-new URL mappings.
-- Crawl_Export worksheet: List Mode crawl records for the 50 legacy URLs, including addresses and status codes.
-- Flagged_Gaps worksheet: Error and URL mismatch findings with crawl evidence.
-- Orphan_Audit worksheet: 12 verified orphan blog pages.
-- Internal_38 worksheet: Standard Spider crawl export.
-- Sitemap-based audit and All Inlinks exports.
-- Browser verification of all 50 legacy URLs.
-
-9. Audit Limitations
-
-The 38 HTML URLs found in the standard Spider crawl and the 50 URLs listed in the XML sitemap are different discovery totals. This difference is not automatically evidence of 12 missing pages.
-
-The 12 URLs absent from the standard Spider crawl were separately verified as live, indexable and included in the sitemap. They are classified as orphan pages based on the available internal-link evidence.
-
-The earlier 443 versus 297 All Inlinks export difference is a separate internal-linking investigation and is not treated as URL migration failure.
-
-The 403 responses indicate blocked requests and should not be interpreted as confirmed missing pages.
-
-10. Final Diagnosis and Priority Actions
-
-The audit identified three main issues:
-
-1. Orphan internal linking: 12 live and indexable blog pages have no recorded incoming internal links.
-2. Legacy HTTP errors: 33 legacy URLs return 404 and 17 return 403.
-3. Missing redirects: All 50 tested legacy URLs lack a recorded redirect to their mapped new destinations.
-
-No confirmed missing new destination pages were identified among the 50 mapped URLs.
-
-Recommended Priority
-
-1. Implement and verify the 50 legacy-to-new URL redirects.
-2. Review the 17 blocked legacy URL requests and investigate their 403 responses.
-3. Add contextual internal links to the 12 orphan blog pages.
-4. Re-crawl the website and verify status codes, redirect destinations and internal-link discovery.
-
-Audit Status: Diagnosis completed with crawl evidence and browser verification. Implementation and post-fix validation remain future actions.
+The workbook will be provided as an accessible Excel file in the project repository, with a link added to the README.
