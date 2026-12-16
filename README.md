@@ -37,7 +37,7 @@ Audit Workbook
 
 The complete Task 2 audit workbook is available here:
 
-"Download the Task 2 SEO Migration Audit Workbook" (Oak_Elm_Task_2_SEO_Migration_Diagnosis.xlsx)
+[Download the Task 2 SEO Migration Audit Workbook](Oak_Elm_Task_2_SEO_Migration_Diagnosis.xlsx)
 
 The workbook includes:
 
