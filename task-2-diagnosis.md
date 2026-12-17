@@ -74,20 +74,17 @@ A page can link out to other pages and still be an orphan. Outlinks count links 
 6. 
 Oak_Elm_Task_2_SEO_Migration_Diagnosis.xlsx – working audit workbook and update log.
 
-internal_all.csv – original Screaming Frog Internal HTML export (to be exported from Screaming Frog and committed to the repository).
+internal_all.csv – original Screaming Frog Internal links exported and committed to GitHub repository.
 
-inlinks-all.csv – original Screaming Frog All Inlinks export (to be exported and committed).
+all_inlinks.csv – original Screaming Frog All Inlinks exported and commited to GitHub repository.
 
-10-Dec-2.csv – original Screaming Frog All Inlinks re-crawl export (to be exported and committed).
+10-Dec-2.csv – original Screaming Frog All Inlinks re-crawl exported and committed to GitHub repository.
 
 Do not create substitute CSVs from workbook tabs and label them as original Screaming Frog exports. Add the CSV links below only after the actual exports have been uploaded to GitHub.
-
-8. Outstanding evidence before final sign-off
  
 9. Capture the page-level status, indexability, Inlinks, and Unique Inlinks values for the remaining 11 orphan candidates.
 Ensure the workbook lists each of the 50 tested legacy paths with its observed current-host status (33 HTTP 404 and 17 HTTP 403).
-Export and upload the three original Screaming Frog CSV files.
-Add the committed CSV links to the repository README.
+   
 
 11. Conclusion
 
