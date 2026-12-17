@@ -56,34 +56,78 @@ All 12 pages were manually checked and found to be:
 
 Diagnosis: 12 pages are missing from standard crawl discovery because they have no incoming internal links. They are not deleted or broken live pages.
 
-4. Individual Orphan Page Evidence
+4. Finding: 12 Orphan Blog Pages Missing from the Standard Spider Crawl
 
-The following 12 URLs were not discovered in the standard Spider crawl.
+4.1 Finding Summary
 
-#| Orphan Page URL| HTTP Status| Sitemap Evidence| Internal Link Evidence
-1| "/blog/comfortable-home-office/"| 200| Included| 0 incoming links
-2| "/blog/guide-to-sofa-fabrics/"| 200| Included| 0 incoming links
-3| "/blog/dining-table-size-guide/"| 200| Included| 0 incoming links
-4| "/blog/bookcase-styling-beginners/"| 200| Included| 0 incoming links
-5| "/blog/measure-room-before-buying/"| 200| Included| 0 incoming links
-6| "/blog/oak-furniture-care-basics/"| 200| Included| 0 incoming links
-7| "/blog/open-plan-furniture-layout/"| 200| Included| 0 incoming links
-8| "/blog/practical-entryway-storage/"| 200| Included| 0 incoming links
-9| "/blog/small-bedroom-storage-ideas/"| 200| Included| 0 incoming links
-10| "/blog/small-patio-furniture-guide/"| 200| Included| 0 incoming links
-11| "/blog/style-a-coffee-table/"| 200| Included| 0 incoming links
-12| "/blog/wood-finishes-explained/"| 200| Included| 0 incoming links
+The sitemap-to-crawl comparison identified 12 blog URLs that are included in the XML sitemap but were not discovered during the standard Screaming Frog Spider crawl.
 
-Crawl evidence sources:
+Further investigation confirmed that all 12 URLs are orphan pages:
 
-- "Internal_38": Standard Spider crawl, where these 12 URLs were not discovered.
-- "sitemap": All 12 URLs are present in the XML sitemap.
-- "Orphan_Audit": Individual page verification.
-- "New10Dec" and "New10Dec2": All Inlinks exports, where no incoming-link destination rows were found for these pages.
+- All 12 URLs are included in the XML sitemap.
+- All 12 pages return HTTP 200.
+- All 12 pages are indexable.
+- All 12 pages have self-referencing canonicals.
+- All 12 pages have zero recorded incoming internal links.
+- None of the 12 pages appears in the standard "Internal_38" crawl export.
+- None has a matching Source or Destination record in either All Inlinks export ("New10Dec" and "New10Dec2").
 
-Individual evidence row references: The exact spreadsheet row numbers for each URL in the sitemap and All Inlinks exports must be added after checking the workbook. No row numbers are assumed or invented in this document.
+4.2 Page-Level Evidence
 
-Orphan page percentage: 12 out of 50 sitemap URLs = 24%.
+#| Orphan blog page| Sitemap row| Missing_Pages row| Orphan_Audit row
+1| /blog/comfortable-home-office/| 2| 2| 2
+2| /blog/guide-to-sofa-fabrics/| 3| 3| 3
+3| /blog/dining-table-size-guide/| 4| 4| 4
+4| /blog/bookcase-styling-beginners/| 5| 5| 5
+5| /blog/measure-room-before-buying/| 6| 6| 6
+6| /blog/oak-furniture-care-basics/| 8| 7| 7
+7| /blog/open-plan-furniture-layout/| 9| 8| 8
+8| /blog/practical-entryway-storage/| 10| 9| 9
+9| /blog/small-bedroom-storage-ideas/| 11| 10| 10
+10| /blog/small-patio-furniture-guide/| 12| 11| 11
+11| /blog/style-a-coffee-table/| 13| 12| 12
+12| /blog/wood-finishes-explained/| 14| 13| 13
+
+Crawl and inlink evidence for every listed page:
+
+- "Internal_38": No matching URL record. The export contains 38 discovered HTML URLs in rows 2–39.
+- "New10Dec": No matching URL in either Source or Destination column.
+- "New10Dec2": No matching URL in either Source or Destination column.
+- "Orphan_Audit": Rows 2–13 confirm HTTP 200, Indexable status, self-referencing canonicals and zero incoming links for all 12 pages.
+
+No crawl or All Inlinks row number is assigned because these URLs have no matching records in those exports.
+
+4.3 SEO Impact
+
+These pages are technically accessible and indexable, but they lack internal link pathways from other pages on the website.
+
+This creates several SEO concerns:
+
+1. Search-engine crawlers cannot discover these pages through the site's normal internal navigation.
+2. The pages receive no recorded internal link signals.
+3. Their inclusion in the XML sitemap provides an additional discovery signal but does not replace internal linking.
+4. Their isolation may limit the distribution of internal PageRank and contextual relevance across the website.
+
+4.4 Recommended Action
+
+Implement contextual internal links for all 12 orphan blog pages.
+
+Recommended linking opportunities include:
+
+- Relevant category pages.
+- Related blog posts within the journal section.
+- Relevant product pages where the content naturally supports a product recommendation.
+- Appropriate homepage or navigation pathways where relevant.
+
+After implementation, rerun the Screaming Frog Spider crawl and verify that all 12 URLs are discovered and have incoming internal links.
+
+4.5 Conclusion
+
+The audit confirms 12 orphan blog pages among the 50 sitemap URLs. All 12 return HTTP 200 and are indexable, but none was discovered in the standard 38-URL Spider crawl or recorded in either All Inlinks export.
+
+This is a confirmed internal-linking and crawl-discovery issue, not a current-site HTTP error or URL mismatch.
+
+Finding status: Confirmed — 12 orphan blog pages requiring internal-link improvements.
 
 5. Confirmed Findings
 
