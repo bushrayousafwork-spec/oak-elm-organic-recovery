@@ -15,6 +15,63 @@ This is a simulated furniture-store migration exercise. The original legacy host
 The diagnosis uses the supplied Screaming Frog workbook exports and the user's browser checks. The supporting workbook is Oak_Elm_Task_2_SEO_Migration_Diagnosis.xlsx.
 
 2. Legacy-path test results
+3. Individual Legacy URL Test Evidence
+
+The following 50 simulated legacy paths were tested against the current Vercel host. Row numbers refer to the Crawl_Export sheet, assuming the header is in row 1.
+
+Crawl row| Tested URL path| Observed status
+2| "/Blog/practical-entryway-storage.html"| 404
+3| "/Blog/dining-table-size-guide.html"| 404
+4| "/Furniture.aspx?CategoryID=1&Sort=popular"| 404
+5| "/Blog/open-plan-furniture-layout.html"| 404
+6| "/Blog/how-to-choose-a-bed-frame.html"| 404
+7| "/Furniture/Products/ENTRYWAY-SHOE-BENCH.HTML"| 404
+8| "/Furniture/Products/LOW-MEDIA-CONSOLE.HTML"| 404
+9| "/Furniture/Products/OPEN-OFFICE-BOOKCASE.HTML"| 404
+10| "/Furniture/Products/PINE-BEDROOM-DRESSER.HTML"| 404
+11| "/Furniture/Products/ROUND-BISTRO-TABLE.HTML"| 404
+12| "/Furniture/Products/FOLDING-BALCONY-SET.HTML"| 404
+13| "/Furniture/storage-furniture/?ref=nav"| 404
+14| "/Journal/COMFORTABLE-HOME-OFFICE/"| 404
+15| "/Journal/GUIDE-TO-SOFA-FABRICS/"| 404
+16| "/Journal/WOOD-FINISHES-EXPLAINED/"| 404
+17| "/Products/Item1043/"| 404
+18| "/Products/Item1048/"| 404
+19| "/Products/Item1053/"| 404
+20| "/Products/Item1058/"| 404
+21| "/Products/Item1063/"| 404
+22| "/Products/Item1068/"| 404
+23| "/Shop/DINING-FURNITURE/"| 404
+24| "/articles.php?post=225&category=home"| 403
+25| "/articles.php?post=221&category=home"| 403
+26| "/articles.php?post=229&category=home"| 403
+27| "/blog-post.asp?id=223"| 404
+28| "/blog-post.asp?id=227"| 404
+29| "/blog-post.asp?id=231"| 404
+30| "/browse.php?section=furniture&group=6"| 403
+31| "/catalog/list.php?cat=2&view=all"| 403
+32| "/index.php?section=home&source=legacy"| 403
+33| "/department.asp?dept=04"| 404
+34| "/product-detail.asp?ID=1047&ref=category"| 404
+35| "/product-detail.asp?ID=1042&ref=category"| 404
+36| "/product-detail.asp?ID=1052&ref=category"| 404
+37| "/product-detail.asp?ID=1062&ref=category"| 404
+38| "/product-detail.asp?ID=1057&ref=category"| 404
+39| "/product-detail.asp?ID=1067&ref=category"| 404
+40| "/product.aspx?sku=OE-1046"| 404
+41| "/product.aspx?sku=OE-1051"| 403
+42| "/product.aspx?sku=OE-1056"| 403
+43| "/product.aspx?sku=OE-1061"| 403
+44| "/product.aspx?sku=OE-1071"| 403
+45| "/product.aspx?sku=OE-1066"| 403
+46| "/shop/product.php?product_id=1044"| 403
+47| "/shop/product.php?product_id=1049"| 403
+48| "/shop/product.php?product_id=1054"| 403
+49| "/shop/product.php?product_id=1059"| 403
+50| "/shop/product.php?product_id=1064"| 403
+51| "/shop/product.php?product_id=1069"| 403
+
+Interpretation: The tests returned 33 HTTP 404 responses and 17 HTTP 403 responses. No redirects were observed. These are responses from the current Vercel host only and do not establish historical responses from the simulated former website.
 
 The 50 simulated legacy paths were tested against the current Vercel host:
 
@@ -31,40 +88,32 @@ Total tested
 
 Interpretation: These are current-host test results only. They must not be described as verified historical responses from the original/previous domain. The individual URL and observed status should be retained in the workbook's Crawl_Export sheet / page-level evidence table.
 
-3. Internal crawl and orphan-page diagnosis
+3. Internal Crawl and Orphan-Page Findings
 
-The Internal_38 crawl contains 38 discovered URLs (reported crawl rows 2–39 in the original sheet). The following 12 blog URLs were identified for orphan-page investigation:
+Twelve blog URLs were selected for orphan-page investigation.
 
-/blog/comfortable-home-office/
-/blog/guide-to-sofa-fabrics/
-/blog/dining-table-size-guide/
-/blog/bookcase-styling-beginners/
-/blog/measure-room-before-buying/
-/blog/oak-furniture-care-basics/
-/blog/open-plan-furniture-layout/
-/blog/practical-entryway-storage/
-/blog/small-bedroom-storage-ideas/
-/blog/small-patio-furniture-guide/
-/blog/style-a-coffee-table/
-/blog/wood-finishes-explained/
+Confirmed orphan
 
-Confirmed page-level evidence captured
+URL: "/blog/oak-furniture-care-basics/"
 
-Page
+Evidence: Internal_38, row 47:
 
-Crawl evidence
+- HTTP Status: 200 OK
+- Indexability: Indexable
+- Inlinks: 0
+- Unique Inlinks: 0
+- Outlinks: 7
+- Unique Outlinks: 6
 
-Diagnosis
+Diagnosis: This page is accessible and indexable but has no incoming internal links in the recorded crawl. It is therefore a confirmed orphan in this crawl.
 
-/blog/oak-furniture-care-basics/
+Remaining eleven orphan candidates
 
-Internal_38 row 47; HTTP 200; Status OK; Indexable; Inlinks 0; Unique Inlinks 0; Outlinks 7; Unique Outlinks 6. User also reports this URL was not found in New10Dec and New10Dec2.
+The other eleven URLs were investigated using the available crawl exports and spreadsheet searches. However, individual status, indexability, Inlinks, and Unique Inlinks evidence has not yet been recorded for each page.
 
-Confirmed orphan in this crawl: the page is accessible and indexable, links outward, but has zero incoming internal links.
+They are therefore classified as orphan candidates, not individually confirmed orphans.
 
-Remaining orphan candidates – evidence still to complete
-
-For the other 11 URLs, the user reports no matches in the relevant Excel searches. A missing URL in a search/export is useful evidence, but the final page-level diagnosis should also record each page's crawl status, indexability, and Inlinks / Unique Inlinks values from the source crawl. Until those individual values are captured, keep these pages labelled orphan candidates, not individually confirmed orphan pages.
+Conclusion: The current evidence confirms one orphan page and identifies eleven additional candidates requiring page-level crawl-metric verification.
 
 4. Important distinction: inbound vs outbound links
 
