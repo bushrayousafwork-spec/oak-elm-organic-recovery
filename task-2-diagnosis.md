@@ -12,7 +12,8 @@ Diagnosis update: 17 December 2026
 
 This is a simulated furniture-store migration exercise. The original legacy host/domain does not exist. The legacy URLs in the URL map are simulated paths, so requests made to those paths on the current Vercel host cannot establish the historical HTTP status or redirect behaviour of a former website.
 
-The diagnosis uses the supplied Screaming Frog workbook exports and the user's browser checks. The supporting workbook is Oak_Elm_Task_2_SEO_Migration_Diagnosis.xlsx.
+The diagnosis uses the supplied Screaming Frog workbook exports and the user's browser checks. The supporting workbook is 
+[Updated Task 2 Diagnosis Workbook](Oak_Elm_Task_2_SEO_Migration_Diagnosis.xlsx)
 
 2. Legacy-path test results
 3. Individual Legacy URL Test Evidence
