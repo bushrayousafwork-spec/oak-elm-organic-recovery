@@ -3,7 +3,7 @@ Oak & Elm Furniture – Organic SEO Recovery Project
 Project: Organic Recovery Plan for a Simulated Furniture Store After a Migration
 Project Type: SEO Migration Audit & Organic Recovery Practice
 Audit Date: 16 December 2026
-Website: "Visit Live Website" (https://oak-elm-organic-recovery.vercel.app/)
+Website: "Visit Live Website" https://oak-elm-organic-recovery.vercel.app/
 
 ---
 
@@ -24,7 +24,7 @@ All website content and traffic figures are simulated for training purposes.
 
 2. Live Website
 
-"Open Oak & Elm Furniture Website" (https://oak-elm-organic-recovery.vercel.app/)
+"Open Oak & Elm Furniture Website" https://oak-elm-organic-recovery.vercel.app/
 
 3. Project Deliverables
 
@@ -33,8 +33,8 @@ All major project documents and evidence are available below.
 Deliverable| Description| Link
 Task 1 – URL Map| Old-to-new URL mapping for 50 pages| "View URL Map" (url-map.csv)
 Task 1 – SEO Baseline| Date-stamped simulated SEO baseline| "View Baseline" (baseline-document.md)
-Task 2 – SEO Diagnosis| Complete migration audit findings and recommendations| "View Diagnosis" (task-2-diagnosis.md)
-Task 2 – Audit Workbook| Excel workbook containing audit data and supporting evidence| "Download Excel Workbook" (Oak_Elm_Task_2_SEO_Migration_Diagnosis.xlsx)
+Task 2 – SEO Diagnosis| Complete migration audit findings and recommendations|**Diagnosis Document:** [View Task 2 SEO Migration Diagnosis](task-2-diagnosis.md)
+Task 2 – Audit Workbook| Excel workbook containing audit data and supporting evidence| "Download Excel Workbook" [Download the Task 2 SEO Migration Audit Workbook](Oak_Elm_Task_2_SEO_Migration_Diagnosis.xlsx)
 Generation Summary| Website generation details| "View Summary" (generation-summary.txt)
 Site Sitemap| XML sitemap containing 50 URLs| "View Sitemap" (docs/sitemap.xml)
 Robots.txt| Search-engine crawling directives| "View Robots.txt" (docs/robots.txt)
@@ -98,8 +98,7 @@ Results:
 
 These results describe the current host only and do not establish historical redirect behaviour on an original website.
 
-For complete findings and evidence, see the "Task 2 SEO Migration Diagnosis" (task-2-diagnosis.md).
-
+For complete findings and evidence, **Diagnosis Document:** [View Task 2 SEO Migration Diagnosis](task-2-diagnosis.md)
 6. Audit Evidence and Supporting Workbook
 
 The Excel workbook includes:
@@ -113,7 +112,7 @@ The Excel workbook includes:
 - All Inlinks exports.
 - Audit summary and supporting evidence.
 
-"Download the Complete Task 2 Audit Workbook" (Oak_Elm_Task_2_SEO_Migration_Diagnosis.xlsx)
+"Download the Complete Task 2 Audit Workbook" [Download the Task 2 SEO Migration Audit Workbook](Oak_Elm_Task_2_SEO_Migration_Diagnosis.xlsx)
 
 7. Tools and Technologies
 
@@ -135,6 +134,6 @@ The project is intended to demonstrate practical SEO migration auditing and orga
 
 ---
 
-Project Repository: "GitHub – Oak & Elm Organic Recovery" (https://github.com/bushrayousafwork-spec/oak-elm-organic-recovery)
+Project Repository: "GitHub – Oak & Elm Organic Recovery" https://github.com/bushrayousafwork-spec/oak-elm-organic-recovery/
 
-Live Website: "Oak & Elm Furniture" (https://oak-elm-organic-recovery.vercel.app/)
+Live Website: "Oak & Elm Furniture" https://oak-elm-organic-recovery.vercel.app/
