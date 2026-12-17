@@ -39,6 +39,8 @@ The complete Task 2 audit workbook is available here:
 
 [Download the Task 2 SEO Migration Audit Workbook](Oak_Elm_Task_2_SEO_Migration_Diagnosis.xlsx)
 
+**Diagnosis Document:** [View Task 2 SEO Migration Diagnosis](task-2-diagnosis.md)
+
 The workbook includes:
 
 - URL mapping and sitemap comparison (50 URLs).
