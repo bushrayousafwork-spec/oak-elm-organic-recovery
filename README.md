@@ -16,7 +16,6 @@ Task 2 Diagnosis
 Updated Task 2 Diagnosis Workbook
 
 Crawl evidence exports
-The following original Screaming Frog CSV exports should be committed to the repository and linked here after export:
 
 ## Crawl Evidence Exports
 
@@ -24,7 +23,6 @@ The following original Screaming Frog CSV exports should be committed to the rep
 - [10 Dec All Inlinks Export](oak-elm-organic-recovery-all_inlinks.csv)
 - [10 Dec Re-run All Inlinks Export](oak-elm-organic-recovery-10-Dec-2-all_inlinks.csv)
 
-These CSV links will work once the actual export files are uploaded to the repository. Do not create replacement CSVs from workbook tabs and present them as original Screaming Frog exports.
 
 Task 2 evidence summary
 50 simulated legacy paths were tested against the current Vercel host: 33 returned HTTP 404 and 17 returned HTTP 403; no redirects were observed.
