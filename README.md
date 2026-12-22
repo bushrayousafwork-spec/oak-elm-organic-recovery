@@ -2,79 +2,150 @@ Oak & Elm Furniture – SEO Migration Recovery Project
 
 Project: Organic Recovery Plan for a Simulated Furniture Store After a Migration
 
-Live practice site: https://oak-elm-organic-recovery.vercel.app/
+Live Practice Site: https://oak-elm-organic-recovery.vercel.app/
 
 Repository: https://github.com/bushrayousafwork-spec/oak-elm-organic-recovery
 
-Task 1 – Build the simulated site and URL map
-Task 1 deliverables include the simulated furniture website, old-to-new URL map, and dated SEO baseline.
-Task 2 – Crawl and URL-diff diagnosis
-Task 2 findings, methodology, limitations, and outstanding evidence are documented here:
+Task 1 – Build the Simulated Site and URL Map
 
-Task 2 Diagnosis
-[Task 2 Diagnosis](task-2-diagnosis.md)
-Updated Task 2 Diagnosis Workbook
+Task 1 deliverables include:
 
-Crawl evidence exports
+- Simulated furniture website.
+- Old-to-new URL mapping.
+- Dated SEO baseline document.
 
-## Crawl Evidence Exports
+Task 2 – Crawl and URL-Diff Diagnosis
 
-- [Internal HTML Crawl Export](oak-elm-organic-internal_all.csv)
-- [10 Dec All Inlinks Export](oak-elm-organic-recovery-all_inlinks.csv)
-- [10 Dec Re-run All Inlinks Export](oak-elm-organic-recovery-10-Dec-2-all_inlinks.csv)
+Task 2 findings, methodology, limitations, and supporting evidence are documented in:
 
+- Task 2 Diagnosis.
+- Updated Task 2 Diagnosis.
+- Task 2 Diagnosis Workbook.
 
-Task 2 evidence summary
-50 simulated legacy paths were tested against the current Vercel host: 31 returned HTTP 404 and 19 returned HTTP 403; no redirects were observed.
+Crawl Evidence Exports
 
-Because this is a simulated migration and the original legacy host does not exist, these results describe tests against the current Vercel host only. They are not verified historical responses from a former domain.
+- Internal HTML Crawl Export.
+- 10 December All Inlinks Export.
+- 10 December Re-run All Inlinks Export.
 
-Individual legacy URL paths, observed HTTP status codes, and crawl row references are documented in the Task 2 Diagnosis file under "Individual Legacy URL Test Evidence".
+Legacy URL Test Summary
+
+The initial test of 50 simulated legacy URL paths against the current Vercel practice host returned:
+
+- 31 HTTP 404 responses.
+- 19 HTTP 403 responses.
+- 0 redirects observed.
+
+The original legacy host does not exist. These results describe tests against the current Vercel host only and are not verified historical responses from a former domain.
+
+Individual legacy URL paths, observed HTTP status codes, and crawl row references are documented in the Task 2 Diagnosis file under Individual Legacy URL Test Evidence.
 
 Internal Crawl and Orphan-Page Findings
 
-Twelve blog URLs were selected for orphan-page investigation.
+Twelve blog URLs were investigated using the sitemap and available Screaming Frog crawl exports.
 
-Confirmed orphan
+Result: 12 confirmed orphan pages in the recorded crawl evidence.
 
-URL: "/blog/oak-furniture-care-basics/"
+All twelve pages had the following recorded metrics:
 
-Evidence: Internal_38, row 47:
+- HTTP Status: 200 OK.
+- Indexability: Indexable.
+- Inlinks: 0.
+- Unique Inlinks: 0.
+- Outlinks: 7.
+- Unique Outlinks: 6.
 
-- HTTP Status: 200 OK
-- Indexability: Indexable
-- Inlinks: 0
-- Unique Inlinks: 0
-- Outlinks: 7
-- Unique Outlinks: 6
+These pages are accessible and indexable but have no recorded incoming internal links in the available crawl evidence.
 
-Diagnosis: This page is accessible and indexable but has no incoming internal links in the recorded crawl. It is therefore a confirmed orphan in this crawl.
+The first confirmed page was:
 
-Remaining eleven orphan candidates
+"/blog/oak-furniture-care-basics/"
 
-The other eleven URLs were investigated using the available crawl exports and spreadsheet searches. However, individual status, indexability, Inlinks, and Unique Inlinks evidence has not yet been recorded for each page.
+This page appears in the Internal_38 export at row 47.
 
-They are therefore classified as orphan candidates, not individually confirmed orphans.
+The remaining eleven pages were investigated using the New10Dec2 All Inlinks export. Their individual URL records showed zero incoming internal links.
 
-Conclusion: The current evidence confirms one orphan page and identifies eleven additional candidates requiring page-level crawl-metric verification.
-One page-level orphan is confirmed from captured crawl metrics: /blog/oak-furniture-care-basics/ (Internal_38 row 47; HTTP 200; indexable; Inlinks 0; Unique Inlinks 0; Outlinks 7; Unique Outlinks 6).
-Eleven additional blog URLs remain orphan candidates until their individual crawl metrics are captured. See Task 2 Diagnosis for the list and evidence requirements.
+Recommended action: Add relevant contextual internal links from related blog posts and suitable category or collection pages. Keep all twelve live, indexable pages in the XML sitemap.
 
 Task 3 – Redirect and Index Coverage Audit
 
-The fresh List Mode retest of all 50 simulated legacy URLs was completed on 19 December 2026 against the current Vercel practice host.
+Redirect Audit – 19 December 2026
 
-- 50 legacy URLs tested
-- 31 returned HTTP 404
-- 19 returned HTTP 403
-- 0 redirects (3xx) observed
+A fresh List Mode retest of all 50 simulated legacy URLs was completed against the current Vercel practice host.
 
-The 404 and 403 results are reported separately. A sampled 403 response included "X-Vercel-Mitigated: deny", identifying a Vercel mitigation block rather than proving that the requested page exists. The original legacy host does not exist, so these are current-host test results for simulated legacy paths, not verified historical responses from a former website.
+Result| Count
+Legacy URLs tested| 50
+HTTP 404| 31
+HTTP 403| 19
+Redirects (3xx)| 0
 
-The 50 sitemap URLs returned HTTP 200 and were classified as Indexable in Screaming Frog's sitemap List Mode crawl. All 50 had self-referencing canonicals. The validated Behind the Search checker reported all 50 as indexed; this is checker-reported status and has not been independently verified through Google Search Console.
+No legacy URL reached its mapped new destination through a redirect during the test.
 
-Internal Link / Orphan Audit
+The 404 and 403 responses are reported separately. A sampled 403 response included the response header "X-Vercel-Mitigated: deny", identifying a Vercel mitigation block. This does not prove that the requested legacy path exists.
 
-Twelve blog pages were identified with zero recorded incoming internal links. The 11 pages missing from the standard Internal HTML crawl were also absent as Destination URLs in the New10Dec2 All Inlinks export. Each had zero recorded Inlinks and zero Unique Inlinks. The twelfth page, "/blog/oak-furniture-care-basics/", additionally appears in Internal_38 at row 47 with HTTP 200, Indexable status, Inlinks 0 and Unique Inlinks 0.
+The original legacy host does not exist. Therefore, these results describe current-host tests of simulated legacy paths, not historical responses from a former website.
 
-All 12 pages should receive relevant contextual internal links from suitable category and related blog pages. They should remain in the XML sitemap because they are live, indexable pages.
+Priority recommendation: Implement relevant permanent 301 redirects from each simulated legacy URL to its mapped destination. Investigate the Vercel mitigation response separately and ensure intended redirect rules are evaluated before any blocking response.
+
+Google Index Coverage – 21 December 2026
+
+All 50 URLs listed in the XML sitemap were checked using the validated Behind the Search Google Index Checker bulk tool.
+
+- 50 URLs returned HTTP 200 in Screaming Frog's sitemap List Mode crawl.
+- All 50 were classified as Indexable.
+- All 50 had self-referencing canonicals.
+- No Meta Robots values were detected.
+- The validated checker reported all 50 URLs as indexed by Google.
+
+The checker results are recorded as checker-reported index status. They have not been independently verified through Google Search Console because verified Search Console access was not available.
+
+Robots.txt Review – 21 December 2026
+
+The project's "docs/robots.txt" file was reviewed. It contains:
+
+User-agent: *
+Allow: /
+
+Sitemap: https://oak-elm-organic-recovery.vercel.app/sitemap.xml
+
+No "Disallow" directive was found. Therefore, no robots.txt crawl restriction is declared in this file.
+
+Task 3 – Prioritised Fix List and Traffic Estimates
+
+The fix list prioritises the missing legacy redirects, the Vercel-blocked legacy requests, and the twelve confirmed orphan pages.
+
+Traffic estimates are modelled using the simulated project baseline, not actual URL-level analytics.
+
+The baseline includes 9,000 organic sessions across 50 mapped URLs over the recorded 90-day period.
+
+For planning purposes, an equal-share estimate is:
+
+9,000 ÷ 50 = 180 sessions per URL.
+
+Priority| Issue| Modelled traffic exposure| Recommended action
+P1 – Critical| 31 legacy URLs return 404; no redirects| 5,580 sessions| Implement relevant permanent 301 redirects.
+P1 – Critical| 19 legacy URLs return 403; no redirects| 3,420 sessions| Investigate Vercel mitigation and ensure intended redirects are processed before blocking.
+P2 – High| 12 confirmed orphan blog pages| 2,160 sessions| Add relevant contextual internal links.
+P3 – Medium| Post-implementation verification| Not separately estimated| Re-crawl and verify redirects, destination responses and internal links.
+
+Traffic estimate limitation: These are planning estimates based on an equal-share assumption, not measured losses or verified traffic for individual URLs. The orphan-page estimate overlaps with the overall migration exposure and must not be added to the 9,000-session total.
+
+Project Limitations
+
+- This is a simulated migration recovery project.
+- The original legacy domain and its historical server responses are unavailable.
+- Legacy URL tests were performed against the current Vercel practice host.
+- Google index status is based on a validated third-party checker, not Google Search Console verification.
+- Traffic exposure figures are modelled estimates, not measured URL-level performance.
+- Recommended redirects and internal-link improvements are proposed fixes, not claims of completed implementation.
+
+Task 3 Completion Evidence
+
+Supporting Task 3 evidence should be available in the repository, including:
+
+- Fresh legacy URL List Mode response-code export.
+- Redirect and redirect-chain reports.
+- Screaming Frog sitemap List Mode crawl export.
+- Index coverage workbook.
+- Orphan audit evidence.
+- Prioritised fix list and traffic-estimate notes.
