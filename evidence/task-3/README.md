@@ -9,3 +9,71 @@ Evidence includes:
 - Sitemap indexability audit.
 - Orphan-page crawl evidence.
 - Supporting audit documentation.
+Redirect Audit – 19 December 2026
+
+A fresh Screaming Frog List Mode crawl tested all 50 simulated legacy URL paths against the current Vercel practice host.
+
+Observed redirect paths
+
+The page-level audit records the requested URL, observed HTTP response, final URL field, redirect hops, and homepage redirect result for all 50 tested paths.
+
+Observed path result| URLs| Redirect hops
+Direct HTTP 404 – Not Found| 31| 0
+Direct HTTP 403 – Forbidden| 19| 0
+Total| 50| 0
+
+No redirect destinations, redirect chains, loops, or homepage redirects were observed in the tested paths. Each URL returned its HTTP error response directly on the current host.
+
+The exported Screaming Frog 3xx Inlinks, Redirect Chains, and Redirect & Canonical Chains reports contained no records.
+
+HTTP header verification – 21 December 2026
+
+A sample of legacy URLs was manually checked using "curl.exe -I".
+
+- "/index.php?section=home&source=legacy" returned HTTP 403 Forbidden with "Server: Vercel" and "X-Vercel-Mitigated: deny". This confirms that Vercel mitigation denied this request; it does not establish that the requested page exists.
+- "/product.aspx?sku=OE-1061" and "/Products/Item1063/" returned HTTP 404 Not Found with "X-Vercel-Error: NOT_FOUND".
+- The mapped current destination "/products/three-seat-fabric-sofa/" returned HTTP 200 OK.
+
+Required redirect mapping and fixes
+
+The original legacy host does not exist, so historical redirect behaviour cannot be verified. The observed error responses must not be represented as historical redirect results.
+
+The old-to-new URL map provides the intended destination for each legacy path. The proposed recovery action is to implement a relevant permanent 301 redirect from each old path to its mapped new destination. These are proposed fixes, not redirects observed during the audit.
+
+403 URLs require investigation of the current host's access restrictions and redirect handling. They must not automatically be treated as confirmed missing pages.
+
+Index Coverage and Legacy URL Findings
+
+The 50 simulated legacy URLs were also assessed for their current-host response and crawl indexability.
+
+Observed result| Count| Crawl indexability| Reason
+HTTP 404| 31| Non-Indexable| Current host returned Not Found for the requested legacy path.
+HTTP 403| 19| Non-Indexable| Current host returned Forbidden. The underlying page existence cannot be confirmed from this response.
+
+The individual URLs, status codes, indexability classifications, and audit findings are recorded in the legacy URL crawl evidence and Task 3 audit workbook.
+
+These 50 legacy-path results are current-host crawl findings. They are not proof that Google has de-indexed 50 pages.
+
+Current sitemap coverage
+
+The 21 December 2026 sitemap List Mode crawl recorded:
+
+- 50 sitemap URLs tested.
+- 50 URLs returned HTTP 200.
+- 50 URLs were classified as Indexable.
+- All 50 had self-referencing canonicals.
+- Meta Robots was not set in the crawl export.
+
+The external index checker reported all 50 sitemap URLs as indexed. This is checker-reported status and has not been independently confirmed through Google Search Console.
+
+Prioritised Fix List and Modelled Traffic Exposure
+
+The traffic figures below use an equal-share planning assumption of 180 sessions per URL, calculated from 9,000 organic sessions across 50 URLs during the 90-day baseline. These are modelled exposure estimates, not measured URL-level traffic or confirmed traffic losses.
+
+Priority| Fix item| Estimated traffic exposure| Rank reason
+P1 – Critical| Resolve the 31 legacy paths returning 404 by implementing relevant 301 redirects to mapped destinations.| 5,580 sessions| These paths currently fail to reach their intended new destinations.
+P1 – Critical| Investigate the 19 legacy paths returning 403 and ensure intended redirects can operate correctly.| 3,420 sessions| Access-denied responses prevent confirmation and successful reachability of intended destinations.
+P2 – High| Add relevant contextual internal links to the 12 confirmed orphan blog pages.| 2,160 sessions| All 12 pages have zero Inlinks and zero Unique Inlinks in the recorded crawl.
+P3 – Medium| Re-crawl and verify the implemented redirects and internal links after fixes.| Not separately estimated| Verification is required to confirm successful recovery and identify remaining issues.
+
+The estimates may overlap and must not be added together as total lost traffic.
