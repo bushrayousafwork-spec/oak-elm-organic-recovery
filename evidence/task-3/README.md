@@ -59,6 +59,7 @@ HTTP 404| 31| Non-Indexable| Current host returned Not Found for the requested l
 HTTP 403| 19| Non-Indexable| Current host returned Forbidden. The underlying page existence cannot be confirmed from this response.
 
 The individual URLs, status codes, indexability classifications, and audit findings are recorded in the Task 3 audit workbook.
+Legacy URL Indexability Findings: In the separate 50-URL legacy path test, 31 URLs returned HTTP 404 and could not be found on the current host, while 19 URLs returned HTTP 403 because requests were denied by the host's Vercel mitigation layer. Both groups were non-indexable in this test. The 404 responses indicate that the requested paths were not found; the 403 responses do not confirm whether the underlying pages exist. Since the original legacy host is unavailable, these results cannot establish historical Google indexation or de-indexing.
 
 These 50 legacy-path results are current-host crawl findings. They are not proof that Google has de-indexed 50 pages.
 
