@@ -70,6 +70,8 @@ Recommended action: Add relevant contextual internal links from related blog pos
 
 Task 3 – Redirect and Index Coverage Audit
 
+[Download the Task 3 Audit Diagnosis Workbook](Oak_Elm_Task_3_Audit_Diagnosis.xlsx)
+
 Redirect Audit – 19 December 2026
 
 A fresh List Mode retest of all 50 simulated legacy URLs was completed against the current Vercel practice host.
