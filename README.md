@@ -21,6 +21,7 @@ Task 2 findings, methodology, limitations, and supporting evidence are documente
 - Task 2 Diagnosis.
 - Updated Task 2 Diagnosis.
 - Task 2 Diagnosis Workbook.
+[Download the Task 2 SEO Migration Audit Workbook](Oak_Elm_Task_2_SEO_Migration_Diagnosis.xlsx)
 
 Crawl Evidence Exports
 
