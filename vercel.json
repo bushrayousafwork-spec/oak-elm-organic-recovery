@@ -1,0 +1,530 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "section",
+          "value": "home"
+        },
+        {
+          "type": "query",
+          "key": "source",
+          "value": "legacy"
+        }
+      ]
+    },
+    {
+      "source": "/Furniture.aspx",
+      "destination": "/categories/bedroom-furniture/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "CategoryID",
+          "value": "1"
+        },
+        {
+          "type": "query",
+          "key": "Sort",
+          "value": "popular"
+        }
+      ]
+    },
+    {
+      "source": "/catalog/list.php",
+      "destination": "/categories/living-room-furniture/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "cat",
+          "value": "2"
+        },
+        {
+          "type": "query",
+          "key": "view",
+          "value": "all"
+        }
+      ]
+    },
+    {
+      "source": "/Shop/DINING-FURNITURE/",
+      "destination": "/categories/dining-furniture/",
+      "permanent": false
+    },
+    {
+      "source": "/department.asp",
+      "destination": "/categories/office-furniture/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "dept",
+          "value": "04"
+        }
+      ]
+    },
+    {
+      "source": "/Furniture/storage-furniture/",
+      "destination": "/categories/storage-furniture/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "ref",
+          "value": "nav"
+        }
+      ]
+    },
+    {
+      "source": "/browse.php",
+      "destination": "/categories/outdoor-furniture/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "section",
+          "value": "furniture"
+        },
+        {
+          "type": "query",
+          "key": "group",
+          "value": "6"
+        }
+      ]
+    },
+    {
+      "source": "/product-detail.asp",
+      "destination": "/products/oak-platform-bed/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "ID",
+          "value": "1042"
+        },
+        {
+          "type": "query",
+          "key": "ref",
+          "value": "category"
+        }
+      ]
+    },
+    {
+      "source": "/Products/Item1043/",
+      "destination": "/products/walnut-bedside-table/",
+      "permanent": false
+    },
+    {
+      "source": "/shop/product.php",
+      "destination": "/products/upholstered-storage-bed/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "product_id",
+          "value": "1044"
+        }
+      ]
+    },
+    {
+      "source": "/Furniture/Products/PINE-BEDROOM-DRESSER.HTML",
+      "destination": "/products/pine-bedroom-dresser/",
+      "permanent": false
+    },
+    {
+      "source": "/product.aspx",
+      "destination": "/products/compact-wardrobe/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "sku",
+          "value": "OE-1046"
+        }
+      ]
+    },
+    {
+      "source": "/product-detail.asp",
+      "destination": "/products/linen-accent-chair/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "ID",
+          "value": "1047"
+        },
+        {
+          "type": "query",
+          "key": "ref",
+          "value": "category"
+        }
+      ]
+    },
+    {
+      "source": "/Products/Item1048/",
+      "destination": "/products/three-seat-fabric-sofa/",
+      "permanent": false
+    },
+    {
+      "source": "/shop/product.php",
+      "destination": "/products/round-coffee-table/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "product_id",
+          "value": "1049"
+        }
+      ]
+    },
+    {
+      "source": "/Furniture/Products/LOW-MEDIA-CONSOLE.HTML",
+      "destination": "/products/low-media-console/",
+      "permanent": false
+    },
+    {
+      "source": "/product.aspx",
+      "destination": "/products/wooden-side-table/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "sku",
+          "value": "OE-1051"
+        }
+      ]
+    },
+    {
+      "source": "/product-detail.asp",
+      "destination": "/products/extendable-dining-table/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "ID",
+          "value": "1052"
+        },
+        {
+          "type": "query",
+          "key": "ref",
+          "value": "category"
+        }
+      ]
+    },
+    {
+      "source": "/Products/Item1053/",
+      "destination": "/products/solid-oak-dining-chair/",
+      "permanent": false
+    },
+    {
+      "source": "/shop/product.php",
+      "destination": "/products/six-seat-dining-set/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "product_id",
+          "value": "1054"
+        }
+      ]
+    },
+    {
+      "source": "/Furniture/Products/ROUND-BISTRO-TABLE.HTML",
+      "destination": "/products/round-bistro-table/",
+      "permanent": false
+    },
+    {
+      "source": "/product.aspx",
+      "destination": "/products/upholstered-dining-bench/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "sku",
+          "value": "OE-1056"
+        }
+      ]
+    },
+    {
+      "source": "/product-detail.asp",
+      "destination": "/products/writing-desk/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "ID",
+          "value": "1057"
+        },
+        {
+          "type": "query",
+          "key": "ref",
+          "value": "category"
+        }
+      ]
+    },
+    {
+      "source": "/Products/Item1058/",
+      "destination": "/products/ergonomic-task-chair/",
+      "permanent": false
+    },
+    {
+      "source": "/shop/product.php",
+      "destination": "/products/two-drawer-office-desk/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "product_id",
+          "value": "1059"
+        }
+      ]
+    },
+    {
+      "source": "/Furniture/Products/OPEN-OFFICE-BOOKCASE.HTML",
+      "destination": "/products/open-office-bookcase/",
+      "permanent": false
+    },
+    {
+      "source": "/product.aspx",
+      "destination": "/products/compact-filing-cabinet/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "sku",
+          "value": "OE-1061"
+        }
+      ]
+    },
+    {
+      "source": "/product-detail.asp",
+      "destination": "/products/tall-storage-cabinet/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "ID",
+          "value": "1062"
+        },
+        {
+          "type": "query",
+          "key": "ref",
+          "value": "category"
+        }
+      ]
+    },
+    {
+      "source": "/Products/Item1063/",
+      "destination": "/products/five-shelf-bookcase/",
+      "permanent": false
+    },
+    {
+      "source": "/shop/product.php",
+      "destination": "/products/woven-storage-basket/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "product_id",
+          "value": "1064"
+        }
+      ]
+    },
+    {
+      "source": "/Furniture/Products/ENTRYWAY-SHOE-BENCH.HTML",
+      "destination": "/products/entryway-shoe-bench/",
+      "permanent": false
+    },
+    {
+      "source": "/product.aspx",
+      "destination": "/products/modular-wall-shelves/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "sku",
+          "value": "OE-1066"
+        }
+      ]
+    },
+    {
+      "source": "/product-detail.asp",
+      "destination": "/products/garden-lounge-chair/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "ID",
+          "value": "1067"
+        },
+        {
+          "type": "query",
+          "key": "ref",
+          "value": "category"
+        }
+      ]
+    },
+    {
+      "source": "/Products/Item1068/",
+      "destination": "/products/outdoor-dining-table/",
+      "permanent": false
+    },
+    {
+      "source": "/shop/product.php",
+      "destination": "/products/woven-patio-sofa/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "product_id",
+          "value": "1069"
+        }
+      ]
+    },
+    {
+      "source": "/Furniture/Products/FOLDING-BALCONY-SET.HTML",
+      "destination": "/products/folding-balcony-set/",
+      "permanent": false
+    },
+    {
+      "source": "/product.aspx",
+      "destination": "/products/outdoor-storage-box/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "sku",
+          "value": "OE-1071"
+        }
+      ]
+    },
+    {
+      "source": "/Blog/how-to-choose-a-bed-frame.html",
+      "destination": "/blog/how-to-choose-a-bed-frame/",
+      "permanent": false
+    },
+    {
+      "source": "/articles.php",
+      "destination": "/blog/small-bedroom-storage-ideas/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "post",
+          "value": "221"
+        },
+        {
+          "type": "query",
+          "key": "category",
+          "value": "home"
+        }
+      ]
+    },
+    {
+      "source": "/Journal/GUIDE-TO-SOFA-FABRICS/",
+      "destination": "/blog/guide-to-sofa-fabrics/",
+      "permanent": false
+    },
+    {
+      "source": "/blog-post.asp",
+      "destination": "/blog/style-a-coffee-table/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "223"
+        }
+      ]
+    },
+    {
+      "source": "/Blog/dining-table-size-guide.html",
+      "destination": "/blog/dining-table-size-guide/",
+      "permanent": false
+    },
+    {
+      "source": "/articles.php",
+      "destination": "/blog/oak-furniture-care-basics/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "post",
+          "value": "225"
+        },
+        {
+          "type": "query",
+          "key": "category",
+          "value": "home"
+        }
+      ]
+    },
+    {
+      "source": "/Journal/COMFORTABLE-HOME-OFFICE/",
+      "destination": "/blog/comfortable-home-office/",
+      "permanent": false
+    },
+    {
+      "source": "/blog-post.asp",
+      "destination": "/blog/bookcase-styling-beginners/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "227"
+        }
+      ]
+    },
+    {
+      "source": "/Blog/practical-entryway-storage.html",
+      "destination": "/blog/practical-entryway-storage/",
+      "permanent": false
+    },
+    {
+      "source": "/articles.php",
+      "destination": "/blog/small-patio-furniture-guide/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "post",
+          "value": "229"
+        },
+        {
+          "type": "query",
+          "key": "category",
+          "value": "home"
+        }
+      ]
+    },
+    {
+      "source": "/Journal/WOOD-FINISHES-EXPLAINED/",
+      "destination": "/blog/wood-finishes-explained/",
+      "permanent": false
+    },
+    {
+      "source": "/blog-post.asp",
+      "destination": "/blog/measure-room-before-buying/",
+      "permanent": false,
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "231"
+        }
+      ]
+    },
+    {
+      "source": "/Blog/open-plan-furniture-layout.html",
+      "destination": "/blog/open-plan-furniture-layout/",
+      "permanent": false
+    }
+  ]
+}
