@@ -1,36 +1,41 @@
 Task 3 – SEO Migration Recovery Evidence
 
-This folder contains the original audit exports and supporting evidence for Task 3.
+This folder contains the original audit exports and supporting evidence for Task 3 of the Oak & Elm Furniture simulated SEO migration recovery project.
 
-Evidence includes:
+Evidence files
 
-- Legacy URL response-code test (50 simulated legacy URLs).
-- Redirect and redirect-chain reports.
-- Sitemap indexability audit.
-- Orphan-page crawl evidence.
-- Supporting audit documentation.
-Redirect Audit – 19 December 2026
+- "Oak_Elm_Legacy_URL_List_Crawl_19_Dec.csv" – response-code test of 50 simulated legacy URLs.
+- "Oak_Elm_Organic_Recovery_Redirection_(3xx)_Inlinks_19_Dec.csv" – Screaming Frog 3xx Inlinks export.
+- "Oak_Elm_Organic_Recovery_Redirect_Chains_19_Dec.csv" – redirect-chain export.
+- "Oak_Elm_Organic_Recovery_Redirect_And_Canonical_Chains_.csv" – redirect and canonical chain export.
+- "Oak_Elm _Index_Coverage_Sitemap_Crawl_21_Dec.csv" – sitemap technical indexability crawl.
+- "Oak_Elm_Organic_Orphan_list_m9de_export.csv" – orphan-page crawl evidence.
+- "Oak_Elm_Task_3_Audit_Diagnosis.xlsx" – consolidated Task 3 audit workbook, including redirect audit, index coverage, orphan audit, priority fix list, and traffic estimates.
+
+1. Redirect Audit – 19 December 2026
 
 A fresh Screaming Frog List Mode crawl tested all 50 simulated legacy URL paths against the current Vercel practice host.
 
 Observed redirect paths
 
-The page-level audit records the requested URL, observed HTTP response, final URL field, redirect hops, and homepage redirect result for all 50 tested paths.
+https://docs.google.com/spreadsheets/d/1kR1zKxIJuapzlKWl--cA8yB72il8Nc9LwFm-6w7_Ktw/edit?usp=sharing
+
+The page-level audit records the requested URL, observed HTTP response, final URL, redirect hops, homepage redirect result, and proposed new destination for all 50 tested paths.
 
 Observed path result| URLs| Redirect hops
 Direct HTTP 404 – Not Found| 31| 0
 Direct HTTP 403 – Forbidden| 19| 0
 Total| 50| 0
 
-No redirect destinations, redirect chains, loops, or homepage redirects were observed in the tested paths. Each URL returned its HTTP error response directly on the current host.
+All 50 requests returned their HTTP error response directly on the current host. No redirect destinations, redirect chains, loops, or homepage redirects were observed.
 
-The exported Screaming Frog 3xx Inlinks, Redirect Chains, and Redirect & Canonical Chains reports contained no records.
+The exported Screaming Frog 3xx Inlinks, Redirect Chains, and Redirect & Canonical Chains reports contained no records. This is consistent with the zero-redirect finding.
 
 HTTP header verification – 21 December 2026
 
 A sample of legacy URLs was manually checked using "curl.exe -I".
 
-- "/index.php?section=home&source=legacy" returned HTTP 403 Forbidden with "Server: Vercel" and "X-Vercel-Mitigated: deny". This confirms that Vercel mitigation denied this request; it does not establish that the requested page exists.
+- "/index.php?section=home&source=legacy" returned HTTP 403 Forbidden with "Server: Vercel" and "X-Vercel-Mitigated: deny". This confirms that Vercel mitigation denied the request; it does not establish that the requested page exists.
 - "/product.aspx?sku=OE-1061" and "/Products/Item1063/" returned HTTP 404 Not Found with "X-Vercel-Error: NOT_FOUND".
 - The mapped current destination "/products/three-seat-fabric-sofa/" returned HTTP 200 OK.
 
@@ -40,35 +45,52 @@ The original legacy host does not exist, so historical redirect behaviour cannot
 
 The old-to-new URL map provides the intended destination for each legacy path. The proposed recovery action is to implement a relevant permanent 301 redirect from each old path to its mapped new destination. These are proposed fixes, not redirects observed during the audit.
 
-403 URLs require investigation of the current host's access restrictions and redirect handling. They must not automatically be treated as confirmed missing pages.
+The 19 URLs returning 403 require investigation of the current host's access restrictions and redirect handling. They must not automatically be treated as confirmed missing pages.
 
-Index Coverage and Legacy URL Findings
+2. Index Coverage and Legacy URL Findings
 
 The 50 simulated legacy URLs were also assessed for their current-host response and crawl indexability.
+
+https://docs.google.com/spreadsheets/d/1kR1zKxIJuapzlKWl--cA8yB72il8Nc9LwFm-6w7_Ktw/edit?usp=sharing
 
 Observed result| Count| Crawl indexability| Reason
 HTTP 404| 31| Non-Indexable| Current host returned Not Found for the requested legacy path.
 HTTP 403| 19| Non-Indexable| Current host returned Forbidden. The underlying page existence cannot be confirmed from this response.
 
-The individual URLs, status codes, indexability classifications, and audit findings are recorded in the legacy URL crawl evidence and Task 3 audit workbook.
+The individual URLs, status codes, indexability classifications, and audit findings are recorded in the Task 3 audit workbook.
 
 These 50 legacy-path results are current-host crawl findings. They are not proof that Google has de-indexed 50 pages.
 
-Current sitemap coverage
+Current sitemap coverage – 21 December 2026
 
-The 21 December 2026 sitemap List Mode crawl recorded:
+The sitemap List Mode crawl recorded:
 
 - 50 sitemap URLs tested.
 - 50 URLs returned HTTP 200.
 - 50 URLs were classified as Indexable.
 - All 50 had self-referencing canonicals.
-- Meta Robots was not set in the crawl export.
+- No Meta Robots values were detected.
 
 The external index checker reported all 50 sitemap URLs as indexed. This is checker-reported status and has not been independently confirmed through Google Search Console.
 
-Prioritised Fix List and Modelled Traffic Exposure
+Robots.txt review
 
-The traffic figures below use an equal-share planning assumption of 180 sessions per URL, calculated from 9,000 organic sessions across 50 URLs during the 90-day baseline. These are modelled exposure estimates, not measured URL-level traffic or confirmed traffic losses.
+The project's "docs/robots.txt" file was reviewed. It contains:
+
+User-agent: *
+Allow: /
+
+Sitemap: https://oak-elm-organic-recovery.vercel.app/sitemap.xml
+
+No "Disallow" directive was found. Therefore, no robots.txt crawl restriction is declared in this file.
+
+3. Prioritised Fix List and Modelled Traffic Exposure
+
+The traffic figures use an equal-share planning assumption of 180 sessions per URL, calculated from 9,000 organic sessions across 50 URLs during the 90-day baseline.
+
+These are modelled exposure estimates, not measured URL-level traffic or confirmed traffic losses.
+
+https://docs.google.com/spreadsheets/d/1kR1zKxIJuapzlKWl--cA8yB72il8Nc9LwFm-6w7_Ktw/edit?usp=sharing
 
 Priority| Fix item| Estimated traffic exposure| Rank reason
 P1 – Critical| Resolve the 31 legacy paths returning 404 by implementing relevant 301 redirects to mapped destinations.| 5,580 sessions| These paths currently fail to reach their intended new destinations.
@@ -76,4 +98,16 @@ P1 – Critical| Investigate the 19 legacy paths returning 403 and ensure intend
 P2 – High| Add relevant contextual internal links to the 12 confirmed orphan blog pages.| 2,160 sessions| All 12 pages have zero Inlinks and zero Unique Inlinks in the recorded crawl.
 P3 – Medium| Re-crawl and verify the implemented redirects and internal links after fixes.| Not separately estimated| Verification is required to confirm successful recovery and identify remaining issues.
 
-The estimates may overlap and must not be added together as total lost traffic.
+Traffic estimation note
+
+The calculation is:
+
+"9,000 organic sessions ÷ 50 URLs = 180 estimated sessions per URL"
+
+The estimates may overlap and must not be added together as total lost traffic. They are planning estimates only, not measured URL-level performance.
+
+4. Project Scope and Limitations
+
+This is a simulated migration exercise. The original legacy host/domain does not exist. Therefore, the 404 and 403 responses represent tests against the current Vercel practice host only, not verified historical responses from a former website.
+
+The redirect destinations listed in the audit workbook are proposed mappings from the URL map. They are not live redirects observed during the audit.
