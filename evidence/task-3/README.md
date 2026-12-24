@@ -10,8 +10,9 @@ Evidence files
 - "Oak_Elm_Organic_Recovery_Redirect_And_Canonical_Chains_.csv" – redirect and canonical chain export.
 - "Oak_Elm _Index_Coverage_Sitemap_Crawl_21_Dec.csv" – sitemap technical indexability crawl.
 - "Oak_Elm_Organic_Orphan_list_m9de_export.csv" – orphan-page crawl evidence.
-- "Oak_Elm_Task_3_Audit_Diagnosis.xlsx" – consolidated Task 3 audit workbook, including redirect audit, index coverage, orphan audit, priority fix list, and traffic estimates.
-
+ "Oak_Elm_Task_3_Audit_Diagnosis.xlsx" – consolidated Task 3 audit workbook, including redirect audit, index coverage, orphan audit, priority fix list, and traffic estimates.
+ 
+The original legacy host is no longer available, so no historical redirect chains, loops, or homepage redirects exist to trace or verify; the 50-URL test records current-host responses only, and all proposed destinations are recommendations rather than observed redirects.
 1. Redirect Audit – 19 December 2026
 
 A fresh Screaming Frog List Mode crawl tested all 50 simulated legacy URL paths against the current Vercel practice host.
