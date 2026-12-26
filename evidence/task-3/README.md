@@ -1,126 +1,268 @@
+Oak & Elm Furniture – SEO Migration Recovery Project
+Project: Organic Recovery Plan for a Simulated Furniture Store After a Migration
+Live practice site: https://oak-elm-organic-recovery.vercel.app/
+Repository: https://github.com/bushrayousafwork-spec/oak-elm-organic-recovery
+This repository documents a simulated furniture-store migration recovery exercise. All traffic figures are illustrative planning estimates, not measured URL-level performance.
+Task 1 – Build the simulated site and URL map
+Task 1 deliverables include the simulated furniture website, old-to-new URL map, and dated SEO baseline.
+Task 2 – Crawl and URL-diff diagnosis
+Task 2 findings, methodology, and supporting evidence are documented in:
+Task 2 Diagnosis
+Task 2 SEO Migration Diagnosis Workbook
+Task 2 findings
+The sitemap contains 50 URLs, while the Screaming Frog Internal HTML crawl contained 38 URLs.
+Twelve sitemap blog pages were confirmed as orphaned in the recorded crawl checks: each had HTTP 200, was indexable, and had zero Inlinks and zero Unique Inlinks.
+The 12 orphaned pages are indexed according to the external index checker, but their lack of internal inlinks reduces discoverability through the site's internal linking structure.
 Task 3 – SEO Migration Recovery Evidence
-
-This folder contains the original audit exports and supporting evidence for Task 3 of the Oak & Elm Furniture simulated SEO migration recovery project.
-
+This section contains the original audit exports and supporting evidence for Task 3.
 Evidence files
-
-- "Oak_Elm_Legacy_URL_List_Crawl_19_Dec.csv" – response-code test of 50 simulated legacy URLs.
-- "Oak_Elm_Organic_Recovery_Redirection_(3xx)_Inlinks_19_Dec.csv" – Screaming Frog 3xx Inlinks export.
-- "Oak_Elm_Organic_Recovery_Redirect_Chains_19_Dec.csv" – redirect-chain export.
-- "Oak_Elm_Organic_Recovery_Redirect_And_Canonical_Chains_.csv" – redirect and canonical chain export.
-- "Oak_Elm _Index_Coverage_Sitemap_Crawl_21_Dec.csv" – sitemap technical indexability crawl.
-- "Oak_Elm_Organic_Orphan_list_m9de_export.csv" – orphan-page crawl evidence.
- "Oak_Elm_Task_3_Audit_Diagnosis.xlsx" – consolidated Task 3 audit workbook, including redirect audit, index coverage, orphan audit, priority fix list, and traffic estimates.
- 
-The original legacy host is no longer available, so no historical redirect chains, loops, or homepage redirects exist to trace or verify; the 50-URL test records current-host responses only, and all proposed destinations are recommendations rather than observed redirects.
+Oak_Elm_Legacy_URL_List_Crawl_19_Dec.csv – response-code test of 50 simulated legacy URLs.
+Oak_Elm_Organic_Recovery_Redirection_(3xx)_Inlinks_19_Dec.csv – Screaming Frog 3xx Inlinks export.
+Oak_Elm_Organic_Recovery_Redirect_Chains_19_Dec.csv – redirect-chain export.
+Oak_Elm_Organic_Recovery_Redirect_And_Canonical_Chains_.csv – redirect and canonical chain export.
+Oak_Elm _Index_Coverage_Sitemap_Crawl_21_Dec.csv – sitemap technical indexability crawl.
+Oak_Elm_Organic_Orphan_list_m9de_export.csv – orphan-page crawl evidence.
+Oak_Elm_Task_3_Audit_Diagnosis.xlsx – consolidated Task 3 audit workbook, including redirect audit, index coverage, orphan audit, priority fix list, and traffic estimates.
+The original legacy host/domain is unavailable because this is a simulated migration exercise. The 50-URL test records current-host responses only. Proposed destinations are recommendations from the old-to-new URL map, not observed redirects.
 1. Redirect Audit – 19 December 2026
-
 A fresh Screaming Frog List Mode crawl tested all 50 simulated legacy URL paths against the current Vercel practice host.
-
-Observed redirect paths
-
-https://docs.google.com/spreadsheets/d/1kR1zKxIJuapzlKWl--cA8yB72il8Nc9LwFm-6w7_Ktw/edit?usp=sharing
-
-The page-level audit records the requested URL, observed HTTP response, final URL, redirect hops, homepage redirect result, and proposed new destination for all 50 tested paths.
-
-Observed path result| URLs| Redirect hops
-Direct HTTP 404 – Not Found| 31| 0
-Direct HTTP 403 – Forbidden| 19| 0
-Total| 50| 0
-
+Page-level audit: Redirect Audit Google Sheet
+The page-level audit records the requested URL, observed HTTP response, final URL, redirect hops, homepage redirect result, and proposed new destination for all 50 tested paths. The complete row-level details are also retained in the Redirect_Audit tab of the Task 3 workbook.
+Redirect test summary
+Observed result on current Vercel host
+URLs
+Redirect hops
+Direct HTTP 404 – Not Found
+31
+0
+Direct HTTP 403 – Forbidden
+19
+0
+Total
+50
+0
 All 50 requests returned their HTTP error response directly on the current host. No redirect destinations, redirect chains, loops, or homepage redirects were observed.
-
 The exported Screaming Frog 3xx Inlinks, Redirect Chains, and Redirect & Canonical Chains reports contained no records. This is consistent with the zero-redirect finding.
-
 HTTP header verification – 21 December 2026
-
-A sample of legacy URLs was manually checked using "curl.exe -I".
-
-- "/index.php?section=home&source=legacy" returned HTTP 403 Forbidden with "Server: Vercel" and "X-Vercel-Mitigated: deny". This confirms that Vercel mitigation denied the request; it does not establish that the requested page exists.
-- "/product.aspx?sku=OE-1061" and "/Products/Item1063/" returned HTTP 404 Not Found with "X-Vercel-Error: NOT_FOUND".
-- The mapped current destination "/products/three-seat-fabric-sofa/" returned HTTP 200 OK.
-
-Required redirect mapping and fixes
-
-The original legacy host does not exist, so historical redirect behaviour cannot be verified. The observed error responses must not be represented as historical redirect results.
-
-The old-to-new URL map provides the intended destination for each legacy path. The proposed recovery action is to implement a relevant permanent 301 redirect from each old path to its mapped new destination. These are proposed fixes, not redirects observed during the audit.
-
-The 19 URLs returning 403 require investigation of the current host's access restrictions and redirect handling. They must not automatically be treated as confirmed missing pages.
-
-Redirect verification method: Each of the 50 legacy paths was checked individually using its HTTP response and recorded final URL and redirect-hop count. The audit recorded the requested URL, final URL and hop count for every path. No path returned an HTTP 3xx response, and all recorded hop counts were zero. Therefore, no redirect chains, loops or homepage redirects were found to report. The per-URL hop counts are documented in the "Redirect Hops" column of the "Redirect_Audit" tab in "Oak_Elm_Task_3_Audit_Diagnosis.xlsx".
-
-2. Index Coverage and Legacy URL Findings
-
-The 50 simulated legacy URLs were also assessed for their current-host response and crawl indexability.
-
-https://docs.google.com/spreadsheets/d/1kR1zKxIJuapzlKWl--cA8yB72il8Nc9LwFm-6w7_Ktw/edit?usp=sharing
-
-Observed result| Count| Crawl indexability| Reason
-HTTP 404| 31| Non-Indexable| Current host returned Not Found for the requested legacy path.
-HTTP 403| 19| Non-Indexable| Current host returned Forbidden. The underlying page existence cannot be confirmed from this response.
-
-The individual URLs, status codes, indexability classifications, and audit findings are recorded in the Task 3 audit workbook.
-
-Legacy URL Indexability Findings: In the separate 50-URL legacy path test, 31 URLs returned HTTP 404 and could not be found on the current host, while 19 URLs returned HTTP 403 because requests were denied by the host's Vercel mitigation layer. Both groups were non-indexable in this test. The 404 responses indicate that the requested paths were not found; the 403 responses do not confirm whether the underlying pages exist. Since the original legacy host is unavailable, these results cannot establish historical Google indexation or de-indexing.
-
-Indexed but Orphaned Pages
-
-The 12 orphaned blog pages identified in Task 2 are included in the 50 URLs listed in the sitemap. The index coverage check reported all 50 sitemap URLs as indexed. However, these 12 pages have zero internal inlinks and zero unique inlinks in the Screaming Frog crawl.
-
-Therefore, these pages are reported as indexed but orphaned. Being indexed does not mean they are easily discoverable through the website's internal linking structure. They require relevant contextual internal links from suitable category pages, related blog posts, or other relevant site pages.
-
-The index checker result is third-party checker-reported, not independently confirmed through Google Search Console.
-
-These 50 legacy-path results are current-host crawl findings. They are not proof that Google has de-indexed 50 pages.
-
+A sample of legacy URLs was manually checked using curl.exe -I:
+/index.php?section=home&source=legacy returned HTTP 403 Forbidden with Server: Vercel and X-Vercel-Mitigated: deny. This confirms that Vercel mitigation denied the request; it does not establish that the requested page exists.
+/product.aspx?sku=OE-1061 and /Products/Item1063/ returned HTTP 404 Not Found with X-Vercel-Error: NOT_FOUND.
+The mapped current destination /products/three-seat-fabric-sofa/ returned HTTP 200 OK.
+Required redirect mapping and proposed fixes
+The original legacy host is unavailable, so historical redirect behaviour cannot be verified. The observed error responses must not be represented as historical redirect results.
+The old-to-new URL map in url-map.csv provides the intended destination for each legacy path. The proposed recovery action is to implement a relevant permanent 301 redirect from each old path to its mapped new destination. These are proposed fixes, not redirects observed during the audit.
+The 19 URLs returning 403 require investigation of the current host's access restrictions and redirect handling. A 403 response does not confirm that the underlying page is missing; these URLs must not automatically be treated as confirmed 404s.
+Redirect verification method: Each of the 50 legacy paths was checked individually using its HTTP response and recorded final URL and redirect-hop count. No path returned an HTTP 3xx response, and all recorded hop counts were zero. Therefore, no redirect chains, loops, or homepage redirects were found in this current-host test. Per-URL hop counts are documented in the Redirect Hops column of the Redirect_Audit tab in Oak_Elm_Task_3_Audit_Diagnosis.xlsx.
+2. Legacy URL Indexability and HTTP Status Audit
+All 50 simulated legacy URL paths were tested against the current Vercel practice host on 19 December 2026.
+Audit summary:
+31 URLs returned HTTP 404 (Not Found).
+19 URLs returned HTTP 403 (Forbidden).
+All 50 tested paths were classified as non-indexable in this test.
+No redirects were observed.
+404 – Not Found (31 URLs)
+Legacy URL path
+HTTP status
+Reason
+/Blog/dining-table-size-guide.html
+404
+Not Found on current Vercel host.
+/Blog/how-to-choose-a-bed-frame.html
+404
+Not Found on current Vercel host.
+/Blog/practical-entryway-storage.html
+404
+Not Found on current Vercel host.
+/Furniture.aspx?CategoryID=1&Sort=popular
+404
+Not Found on current Vercel host.
+/Blog/open-plan-furniture-layout.html
+404
+Not Found on current Vercel host.
+/Furniture/Products/FOLDING-BALCONY-SET.HTML
+404
+Not Found on current Vercel host.
+/Furniture/Products/OPEN-OFFICE-BOOKCASE.HTML
+404
+Not Found on current Vercel host.
+/Furniture/Products/ENTRYWAY-SHOE-BENCH.HTML
+404
+Not Found on current Vercel host.
+/Furniture/Products/LOW-MEDIA-CONSOLE.HTML
+404
+Not Found on current Vercel host.
+/Furniture/Products/PINE-BEDROOM-DRESSER.HTML
+404
+Not Found on current Vercel host.
+/Furniture/Products/ROUND-BISTRO-TABLE.HTML
+404
+Not Found on current Vercel host.
+/Furniture/storage-furniture/?ref=nav
+404
+Not Found on current Vercel host.
+/Journal/COMFORTABLE-HOME-OFFICE/
+404
+Not Found on current Vercel host.
+/Journal/GUIDE-TO-SOFA-FABRICS/
+404
+Not Found on current Vercel host.
+/Journal/WOOD-FINISHES-EXPLAINED/
+404
+Not Found on current Vercel host.
+/Products/Item1043/
+404
+Not Found on current Vercel host.
+/Products/Item1048/
+404
+Not Found on current Vercel host.
+/Products/Item1053/
+404
+Not Found on current Vercel host.
+/Products/Item1058/
+404
+Not Found on current Vercel host.
+/Products/Item1063/
+404
+Not Found on current Vercel host.
+/Products/Item1068/
+404
+Not Found on current Vercel host.
+/Shop/DINING-FURNITURE/
+404
+Not Found on current Vercel host.
+/blog-post.asp?id=223
+404
+Not Found on current Vercel host.
+/blog-post.asp?id=231
+404
+Not Found on current Vercel host.
+/blog-post.asp?id=227
+404
+Not Found on current Vercel host.
+/department.asp?dept=04
+404
+Not Found on current Vercel host.
+/product-detail.asp?ID=1042&ref=category
+404
+Not Found on current Vercel host.
+/product-detail.asp?ID=1052&ref=category
+404
+Not Found on current Vercel host.
+/product-detail.asp?ID=1047&ref=category
+404
+Not Found on current Vercel host.
+/product-detail.asp?ID=1057&ref=category
+404
+Not Found on current Vercel host.
+/product-detail.asp?ID=1062&ref=category
+404
+Not Found on current Vercel host.
+403 – Forbidden (19 URLs)
+Legacy URL path
+HTTP status
+Reason
+/articles.php?post=221&category=home
+403
+Request denied by current host; page existence unconfirmed.
+/articles.php?post=225&category=home
+403
+Request denied by current host; page existence unconfirmed.
+/articles.php?post=229&category=home
+403
+Request denied by current host; page existence unconfirmed.
+/browse.php?section=furniture&group=6
+403
+Request denied by current host; page existence unconfirmed.
+/catalog/list.php?cat=2&view=all
+403
+Request denied by current host; page existence unconfirmed.
+/index.php?section=home&source=legacy
+403
+Request denied by current host; page existence unconfirmed.
+/product-detail.asp?ID=1067&ref=category
+403
+Request denied by current host; page existence unconfirmed.
+/product.aspx?sku=OE-1046
+403
+Request denied by current host; page existence unconfirmed.
+/product.aspx?sku=OE-1051
+403
+Request denied by current host; page existence unconfirmed.
+/product.aspx?sku=OE-1056
+403
+Request denied by current host; page existence unconfirmed.
+/product.aspx?sku=OE-1061
+403
+Request denied by current host; page existence unconfirmed.
+/product.aspx?sku=OE-1066
+403
+Request denied by current host; page existence unconfirmed.
+/product.aspx?sku=OE-1071
+403
+Request denied by current host; page existence unconfirmed.
+/shop/product.php?product_id=1044
+403
+Request denied by current host; page existence unconfirmed.
+/shop/product.php?product_id=1049
+403
+Request denied by current host; page existence unconfirmed.
+/shop/product.php?product_id=1054
+403
+Request denied by current host; page existence unconfirmed.
+/shop/product.php?product_id=1059
+403
+Request denied by current host; page existence unconfirmed.
+/shop/product.php?product_id=1064
+403
+Request denied by current host; page existence unconfirmed.
+/shop/product.php?product_id=1069
+403
+Request denied by current host; page existence unconfirmed.
+Audit limitation: These results represent responses from the current Vercel practice host, not verified historical responses from an original legacy host. The 404 responses mean the requested paths were not found on the current host. The 403 responses mean requests were denied; they do not confirm whether the underlying pages exist or are missing. Historical redirect behaviour could not be verified because the original legacy host is unavailable. These results do not establish Google de-indexing.
+For complete URL-level details, including indexability, canonical information, final URL, redirect hops, and audit findings, see the Legacy URL Indexability and Redirect_Audit tabs in Oak_Elm_Task_3_Audit_Diagnosis.xlsx.
 Current sitemap coverage – 21 December 2026
-
 The sitemap List Mode crawl recorded:
-
-- 50 sitemap URLs tested.
-- 50 URLs returned HTTP 200.
-- 50 URLs were classified as Indexable.
-- All 50 had self-referencing canonicals.
-- No Meta Robots values were detected.
-
-The external index checker reported all 50 sitemap URLs as indexed. This is checker-reported status and has not been independently confirmed through Google Search Console.
-
+50 sitemap URLs tested.
+50 URLs returned HTTP 200.
+50 URLs were classified as indexable.
+All 50 had self-referencing canonicals.
+No Meta Robots values were detected.
+The external index checker reported all 50 sitemap URLs as indexed. This is third-party checker-reported status and has not been independently confirmed through Google Search Console.
+Indexed but orphaned pages
+The 12 orphaned blog pages identified in Task 2 are included in the 50 URLs listed in the sitemap. The index coverage check reported all 50 sitemap URLs as indexed. However, these 12 pages have zero internal Inlinks and zero Unique Inlinks in the recorded Screaming Frog crawl.
+Therefore, these pages are reported as indexed but orphaned. Being indexed does not mean they are easily discoverable through the website's internal linking structure. They require relevant contextual internal links from suitable category pages, related blog posts, or other relevant site pages.
+The index checker result is third-party checker-reported, not independently confirmed through Google Search Console.
 Robots.txt review
-
-The project's "docs/robots.txt" file was reviewed. It contains:
-
+The project's docs/robots.txt file was reviewed. It contains:
 User-agent: *
 Allow: /
 
 Sitemap: https://oak-elm-organic-recovery.vercel.app/sitemap.xml
-
-No "Disallow" directive was found. Therefore, no robots.txt crawl restriction is declared in this file.
-
+No Disallow directive was found. Therefore, no robots.txt crawl restriction is declared in this file.
 3. Prioritised Fix List and Modelled Traffic Exposure
-
 The traffic figures use an equal-share planning assumption of 180 sessions per URL, calculated from 9,000 organic sessions across 50 URLs during the 90-day baseline.
-
-These are modelled exposure estimates, not measured URL-level traffic or confirmed traffic losses.
-
-https://docs.google.com/spreadsheets/d/1kR1zKxIJuapzlKWl--cA8yB72il8Nc9LwFm-6w7_Ktw/edit?usp=sharing
-
-Priority| Fix item| Estimated traffic exposure| Rank reason
-P1 – Critical| Resolve the 31 legacy paths returning 404 by implementing relevant 301 redirects to mapped destinations.| 5,580 sessions| These paths currently fail to reach their intended new destinations.
-P1 – Critical| Investigate the 19 legacy paths returning 403 and ensure intended redirects can operate correctly.| 3,420 sessions| Access-denied responses prevent confirmation and successful reachability of intended destinations.
-P2 – High| Add relevant contextual internal links to the 12 confirmed orphan blog pages.| 2,160 sessions| All 12 pages have zero Inlinks and zero Unique Inlinks in the recorded crawl.
-P3 – Medium| Re-crawl and verify the implemented redirects and internal links after fixes.| Not separately estimated| Verification is required to confirm successful recovery and identify remaining issues.
-
+These are modelled exposure estimates, not measured URL-level performance or confirmed traffic losses.
+Priority
+Fix item
+Estimated traffic exposure
+Rank reason
+P1 – Critical
+Resolve the 31 legacy paths returning 404 by implementing relevant permanent 301 redirects using the old-to-new URL mappings in url-map.csv.
+5,580 sessions
+These paths currently return confirmed Not Found responses on the current test host and need relevant destination mapping.
+P1 – Critical
+Investigate the 19 legacy paths returning 403 and ensure intended redirect rules can operate correctly after access restrictions are understood.
+3,420 sessions
+A 403 response does not confirm that the page is gone. The 3,420 sessions represent modelled exposure, not confirmed traffic loss; investigate Vercel mitigation before deciding the correct redirect behaviour.
+P2 – High
+Add relevant contextual internal links to the 12 confirmed orphan blog pages.
+2,160 sessions
+All 12 pages have zero Inlinks and zero Unique Inlinks in the recorded crawl, reducing internal discoverability.
+P3 – Medium verification plan (not yet performed): After the recommended fixes are implemented in the next task, re-crawl the 50 legacy paths in Screaming Frog List Mode. Verify that intended 301 redirects reach the mapped destinations, final destinations return HTTP 200, and no chains, loops, or homepage redirects occur. Re-crawl the 12 orphan pages and confirm that each has relevant internal inlinks. Record the results. This is a planned validation activity; these checks have not yet been completed and no separate traffic estimate is assigned.
 Traffic estimation note
-
 The calculation is:
-
-"9,000 organic sessions ÷ 50 URLs = 180 estimated sessions per URL"
-
+9,000 organic sessions ÷ 50 URLs = 180 estimated sessions per URL
 The estimates may overlap and must not be added together as total lost traffic. They are planning estimates only, not measured URL-level performance.
-
 4. Project Scope and Limitations
-
 This is a simulated migration exercise. The original legacy host/domain does not exist. Therefore, the 404 and 403 responses represent tests against the current Vercel practice host only, not verified historical responses from a former website.
-
-The redirect destinations listed in the audit workbook are proposed mappings from the URL map. They are not live redirects observed during the audit.
+The redirect destinations listed in the audit workbook are proposed mappings from url-map.csv. They are not live redirects observed during the audit. The 403 responses indicate denied requests and do not prove that the underlying pages are missing. The external index checker results are not a substitute for Google Search Console confirmation.
