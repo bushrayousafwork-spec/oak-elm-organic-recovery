@@ -86,7 +86,11 @@ No legacy URL reached its mapped new destination through a redirect during the t
 
 The 404 and 403 responses are reported separately. A sampled 403 response included the response header "X-Vercel-Mitigated: deny", identifying a Vercel mitigation block. This does not prove that the requested legacy path exists.
 
-The original legacy host does not exist. Therefore, these results describe current-host tests of simulated legacy paths, not historical responses from a former website.
+The original legacy host is no longer available, so no historical redirect chains, loops, or homepage redirects exist to trace or verify; the 50-URL test records current-host responses only, and all proposed destinations are recommendations rather than observed redirects.
+
+Redirect verification method: Each of the 50 legacy paths was checked individually using its HTTP response and recorded final URL and redirect-hop count. The audit recorded the requested URL, final URL and hop count for every path. No path returned an HTTP 3xx response, and all recorded hop counts were zero. Therefore, no redirect chains, loops or homepage redirects were found to report. The per-URL hop counts are documented in the "Redirect Hops" column of the "Redirect_Audit" tab in "Oak_Elm_Task_3_Audit_Diagnosis.xlsx".
+
+Legacy URL Indexability Findings: In the separate 50-URL legacy path test, 31 URLs returned HTTP 404 and could not be found on the current host, while 19 URLs returned HTTP 403 because requests were denied by the host's Vercel mitigation layer. Both groups were non-indexable in this test. The 404 responses indicate that the requested paths were not found; the 403 responses do not confirm whether the underlying pages exist. Since the original legacy host is unavailable, these results cannot establish historical Google indexation or de-indexing.
 
 Priority recommendation: Implement relevant permanent 301 redirects from each simulated legacy URL to its mapped destination. Investigate the Vercel mitigation response separately and ensure intended redirect rules are evaluated before any blocking response.
 
