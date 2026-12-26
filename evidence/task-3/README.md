@@ -64,6 +64,14 @@ The individual URLs, status codes, indexability classifications, and audit findi
 
 Legacy URL Indexability Findings: In the separate 50-URL legacy path test, 31 URLs returned HTTP 404 and could not be found on the current host, while 19 URLs returned HTTP 403 because requests were denied by the host's Vercel mitigation layer. Both groups were non-indexable in this test. The 404 responses indicate that the requested paths were not found; the 403 responses do not confirm whether the underlying pages exist. Since the original legacy host is unavailable, these results cannot establish historical Google indexation or de-indexing.
 
+Indexed but Orphaned Pages
+
+The 12 orphaned blog pages identified in Task 2 are included in the 50 URLs listed in the sitemap. The index coverage check reported all 50 sitemap URLs as indexed. However, these 12 pages have zero internal inlinks and zero unique inlinks in the Screaming Frog crawl.
+
+Therefore, these pages are reported as indexed but orphaned. Being indexed does not mean they are easily discoverable through the website's internal linking structure. They require relevant contextual internal links from suitable category pages, related blog posts, or other relevant site pages.
+
+The index checker result is third-party checker-reported, not independently confirmed through Google Search Console.
+
 These 50 legacy-path results are current-host crawl findings. They are not proof that Google has de-indexed 50 pages.
 
 Current sitemap coverage – 21 December 2026
