@@ -74,17 +74,78 @@ Task 3 – Redirect and Index Coverage Audit
 
 Redirect Audit – 19 December 2026
 
-A fresh List Mode retest of all 50 simulated legacy URLs was completed against the current Vercel practice host.
+Legacy URL Indexability and HTTP Status Audit
 
-Result| Count
-Legacy URLs tested| 50
-HTTP 404| 31
-HTTP 403| 19
-Redirects (3xx)| 0
+All 50 simulated legacy URL paths were tested against the current Vercel practice host on 19 December 2026.
 
-No legacy URL reached its mapped new destination through a redirect during the test.
+Audit summary:
 
-The 404 and 403 responses are reported separately. A sampled 403 response included the response header "X-Vercel-Mitigated: deny", identifying a Vercel mitigation block. This does not prove that the requested legacy path exists.
+- 31 URLs returned HTTP 404 (Not Found).
+- 19 URLs returned HTTP 403 (Forbidden).
+- All 50 URLs were non-indexable during this test.
+- No redirects were observed.
+
+404 – Not Found (31 URLs)
+
+Legacy URL Path| HTTP Status| Reason
+"/Blog/dining-table-size-guide.html"| 404| Not Found on current Vercel host.
+"/Blog/how-to-choose-a-bed-frame.html"| 404| Not Found on current Vercel host.
+"/Blog/practical-entryway-storage.html"| 404| Not Found on current Vercel host.
+"/Furniture.aspx?CategoryID=1&Sort=popular"| 404| Not Found on current Vercel host.
+"/Blog/open-plan-furniture-layout.html"| 404| Not Found on current Vercel host.
+"/Furniture/Products/FOLDING-BALCONY-SET.HTML"| 404| Not Found on current Vercel host.
+"/Furniture/Products/OPEN-OFFICE-BOOKCASE.HTML"| 404| Not Found on current Vercel host.
+"/Furniture/Products/ENTRYWAY-SHOE-BENCH.HTML"| 404| Not Found on current Vercel host.
+"/Furniture/Products/LOW-MEDIA-CONSOLE.HTML"| 404| Not Found on current Vercel host.
+"/Furniture/Products/PINE-BEDROOM-DRESSER.HTML"| 404| Not Found on current Vercel host.
+"/Furniture/Products/ROUND-BISTRO-TABLE.HTML"| 404| Not Found on current Vercel host.
+"/Furniture/storage-furniture/?ref=nav"| 404| Not Found on current Vercel host.
+"/Journal/COMFORTABLE-HOME-OFFICE/"| 404| Not Found on current Vercel host.
+"/Journal/GUIDE-TO-SOFA-FABRICS/"| 404| Not Found on current Vercel host.
+"/Journal/WOOD-FINISHES-EXPLAINED/"| 404| Not Found on current Vercel host.
+"/Products/Item1043/"| 404| Not Found on current Vercel host.
+"/Products/Item1048/"| 404| Not Found on current Vercel host.
+"/Products/Item1053/"| 404| Not Found on current Vercel host.
+"/Products/Item1058/"| 404| Not Found on current Vercel host.
+"/Products/Item1063/"| 404| Not Found on current Vercel host.
+"/Products/Item1068/"| 404| Not Found on current Vercel host.
+"/Shop/DINING-FURNITURE/"| 404| Not Found on current Vercel host.
+"/blog-post.asp?id=223"| 404| Not Found on current Vercel host.
+"/blog-post.asp?id=231"| 404| Not Found on current Vercel host.
+"/blog-post.asp?id=227"| 404| Not Found on current Vercel host.
+"/department.asp?dept=04"| 404| Not Found on current Vercel host.
+"/product-detail.asp?ID=1042&ref=category"| 404| Not Found on current Vercel host.
+"/product-detail.asp?ID=1052&ref=category"| 404| Not Found on current Vercel host.
+"/product-detail.asp?ID=1047&ref=category"| 404| Not Found on current Vercel host.
+"/product-detail.asp?ID=1057&ref=category"| 404| Not Found on current Vercel host.
+"/product-detail.asp?ID=1062&ref=category"| 404| Not Found on current Vercel host.
+
+403 – Forbidden (19 URLs)
+
+Legacy URL Path| HTTP Status| Reason
+"/articles.php?post=221&category=home"| 403| Request denied by current host; page existence unconfirmed.
+"/articles.php?post=225&category=home"| 403| Request denied by current host; page existence unconfirmed.
+"/articles.php?post=229&category=home"| 403| Request denied by current host; page existence unconfirmed.
+"/browse.php?section=furniture&group=6"| 403| Request denied by current host; page existence unconfirmed.
+"/catalog/list.php?cat=2&view=all"| 403| Request denied by current host; page existence unconfirmed.
+"/index.php?section=home&source=legacy"| 403| Request denied by current host; page existence unconfirmed.
+"/product-detail.asp?ID=1067&ref=category"| 403| Request denied by current host; page existence unconfirmed.
+"/product.aspx?sku=OE-1046"| 403| Request denied by current host; page existence unconfirmed.
+"/product.aspx?sku=OE-1051"| 403| Request denied by current host; page existence unconfirmed.
+"/product.aspx?sku=OE-1056"| 403| Request denied by current host; page existence unconfirmed.
+"/product.aspx?sku=OE-1061"| 403| Request denied by current host; page existence unconfirmed.
+"/product.aspx?sku=OE-1066"| 403| Request denied by current host; page existence unconfirmed.
+"/product.aspx?sku=OE-1071"| 403| Request denied by current host; page existence unconfirmed.
+"/shop/product.php?product_id=1044"| 403| Request denied by current host; page existence unconfirmed.
+"/shop/product.php?product_id=1049"| 403| Request denied by current host; page existence unconfirmed.
+"/shop/product.php?product_id=1054"| 403| Request denied by current host; page existence unconfirmed.
+"/shop/product.php?product_id=1059"| 403| Request denied by current host; page existence unconfirmed.
+"/shop/product.php?product_id=1064"| 403| Request denied by current host; page existence unconfirmed.
+"/shop/product.php?product_id=1069"| 403| Request denied by current host; page existence unconfirmed.
+
+Audit limitation: These results represent responses from the current Vercel practice host, not verified historical responses from an original legacy host. The 404 responses mean the requested paths were not found on the current host. The 403 responses mean requests were denied; they do not confirm whether the underlying pages exist or are missing. Historical redirect behaviour could not be verified because the original legacy host is unavailable. These results do not establish Google de-indexing.
+
+For the complete URL-level audit details, including indexability, canonical information, final URL, redirect hops and audit findings, see the "Legacy URL Indexability" and "Redirect_Audit" tabs in the Task 3 audit workbook.
 
 The original legacy host is no longer available, so no historical redirect chains, loops, or homepage redirects exist to trace or verify; the 50-URL test records current-host responses only, and all proposed destinations are recommendations rather than observed redirects.
 
