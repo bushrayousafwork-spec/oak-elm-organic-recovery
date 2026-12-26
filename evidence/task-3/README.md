@@ -48,6 +48,8 @@ The old-to-new URL map provides the intended destination for each legacy path. T
 
 The 19 URLs returning 403 require investigation of the current host's access restrictions and redirect handling. They must not automatically be treated as confirmed missing pages.
 
+Redirect verification method: Each of the 50 legacy paths was checked individually using its HTTP response and recorded final URL and redirect-hop count. The audit recorded the requested URL, final URL and hop count for every path. No path returned an HTTP 3xx response, and all recorded hop counts were zero. Therefore, no redirect chains, loops or homepage redirects were found to report. The per-URL hop counts are documented in the "Redirect Hops" column of the "Redirect_Audit" tab in "Oak_Elm_Task_3_Audit_Diagnosis.xlsx".
+
 2. Index Coverage and Legacy URL Findings
 
 The 50 simulated legacy URLs were also assessed for their current-host response and crawl indexability.
