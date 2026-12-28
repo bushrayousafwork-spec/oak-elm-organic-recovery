@@ -76,3 +76,53 @@ Key Findings
 Scope Limitation
 
 The project has no original legacy domain. The constructed legacy URL tests do not establish historical redirect behaviour on an original website. The 403 responses are reported separately from 404 responses.
+## Task 4 — Deployment, Redirect Verification & Handover
+
+### 1. Deployment
+
+- Deployed the Task 4 fix batch to the Vercel Preview environment.
+- Preview URL: https://oak-elm-organic-recovery-git-task-4-deployment-bushrayousafwork.vercel.app/
+- Production `main` branch was not modified.
+- Added `vercel.json` with 50 migration redirect rules generated from `url-map.csv`.
+- Redirect rules use temporary redirects (307) during the Preview validation phase.
+
+### 2. Indexability and Internal Linking
+
+- Updated the site generator to include `index,follow` on all 50 HTML pages.
+- Confirmed the generated sitemap contains 50 URLs.
+- Updated `robots.txt` to allow crawling.
+- Added a contextual internal link to `/blog/oak-furniture-care-basics/` to address the previously identified orphan page.
+- The orphan page remains a live page and is not redirected.
+
+### 3. Decision on the 19 Previously Mitigated URLs
+
+Task 3 recorded 19 URLs as `403 Forbidden` on the simulated Vercel host. These responses were associated with host-level deployment protection and did not prove that the destination content was missing.
+
+The Task 4 decision was to redirect each URL to its relevant mapped destination because all 19 mapped destination pages exist in the generated site.
+
+### 4. Redirect Verification Results
+
+| Verification | Result |
+|---|---:|
+| Total mitigated URLs tested | 19 |
+| Redirect responses | 19 × 307 |
+| Correct mapped destinations | 19/19 |
+| Destination page responses | 19 × 200 |
+| Failed checks | 0 |
+| Redirect hops | 1 per URL |
+
+Verification was performed using a Python HTTP script against the publicly accessible Preview deployment. The script checked the initial redirect response and then the destination page response.
+
+### 5. Evidence Files
+
+- `evidence/task-4/Task_4_19_Mitigated_URL_Decision_Log.csv`
+- `evidence/task-4/Task_4_19_Redirect_Verification.csv`
+- `scripts/verify_task4_redirects.py`
+
+### 6. Deployment and Audit Limitations
+
+- The original legacy website/domain was unavailable. Therefore, this verification confirms the configured migration rules on the simulated Preview deployment, not historical redirects from the original host.
+- Screaming Frog's automated crawl was restricted by Vercel Deployment Protection. Python HTTP verification was used as an alternative for the 19 previously mitigated URLs.
+- The 307 redirects are temporary. A permanent redirect policy should be considered before Production release.
+- Production promotion and final production validation remain pending.
+-
