@@ -357,6 +357,8 @@ Used temporary 307 redirects instead of permanent 301/308 redirects. This preser
 
 - "evidence/task-4/Task_4_All_50_Redirect_Audit.csv"
 - "evidence/task-4/Task_4_Final_50_URL_Decision_Log.csv"
+- evidence/task-4/Task_4_19_Mitigated_URL_Decision_Log.csv
+- evidence/task-4/Task_4_19_Redirect_Verification.csv
 - "scripts/verify_all_task4_redirects.py"
 - "vercel.json"
 
