@@ -126,3 +126,79 @@ Verification was performed using a Python HTTP script against the publicly acces
 - The 307 redirects are temporary. A permanent redirect policy should be considered before Production release.
 - Production promotion and final production validation remain pending.
 -
+## Task 4 — Final Deployment, Verification & Decision Log
+
+### 1. Deployment Status
+- Branch: `task-4-deployment`
+- Latest commit: `18b2e45`
+- Vercel Preview deployment: Ready
+- Production branch `main`: Not modified.
+- All fixes were deployed to the Preview environment for validation.
+
+### 2. Final Redirect Audit
+The final automated audit tested all 50 URL mappings.
+
+| Check | Result |
+|---|---:|
+| Total mapped URLs | 50 |
+| Redirect responses | 50 × 307 |
+| Destination responses | 50 × 200 |
+| Passed checks | 50 |
+| Failed checks | 0 |
+| Additional destination hop | 0 |
+
+Each source URL returned a temporary 307 redirect to its expected mapped destination. Each destination returned HTTP 200 directly.
+
+### 3. Task 3 Findings and Task 4 Decisions
+The original Task 3 crawl contained:
+- 31 URLs returning 404 on the simulated Vercel host.
+- 19 URLs returning 403 due to Vercel host mitigation.
+
+The 403 responses were not treated as proof that the original content was missing. All 50 URLs were included in the first deployment batch using their mapped destinations.
+
+### 4. Indexability and Internal Linking
+- Added `index,follow` robots directives to all 50 generated HTML pages.
+- Confirmed sitemap contains 50 URLs.
+- Confirmed `robots.txt` allows crawling.
+- Added a contextual internal link to `/blog/oak-furniture-care-basics/` to address the confirmed orphan page.
+
+### 5. Traffic Value and Prioritisation
+Baseline organic sessions: 9,000.
+
+Planning estimate:
+`9,000 / 50 URLs = 180 organic sessions per URL`
+
+The 180-session figure is an equal-share planning estimate for prioritisation, not measured URL-level traffic or guaranteed recovered traffic. URL groups may overlap, so estimates must not be added together as guaranteed gains.
+
+### 6. Trade-off
+Temporary 307 redirects were used instead of permanent 301/308 redirects.
+
+This preserves flexibility to validate destination mapping and redirect behaviour before production migration. The trade-off is that permanent redirect signals are not yet being applied.
+
+### 7. Second Batch
+- Review and convert temporary redirects to permanent 301/308 redirects only after production approval.
+- Validate the original legacy domain and URL behaviour when access becomes available.
+- Compare URL-level performance against Google Search Console data when available.
+- Perform a further Screaming Frog crawl when licensing and deployment access permit.
+
+### 8. Evidence Files
+- `evidence/task-4/Task_4_All_50_Redirect_Audit.csv`
+- `evidence/task-4/Task_4_Final_50_URL_Decision_Log.csv`
+- `scripts/verify_all_task4_redirects.py`
+- `scripts/create_task4_decision_log.py`
+- `vercel.json`
+
+### 9. Repeatable Deployment Note
+Run the following commands from the project root:
+
+1. `python scripts/generate_site.py`
+2. `python scripts/generate_vercel_redirects.py`
+3. `python -m json.tool vercel.json`
+4. Deploy the `task-4-deployment` branch to Vercel Preview.
+5. Run `python scripts/verify_all_task4_redirects.py`.
+6. Run `python scripts/create_task4_decision_log.py`.
+
+Review the generated audit and decision log before requesting production approval.
+
+### 10. Scope and Limitations
+This is a simulated migration recovery project. The original legacy domain is unavailable, so historical redirects on that domain cannot be independently verified. Current redirect results apply to the Vercel Preview deployment only. Production migration remains pending approval.
