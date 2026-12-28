@@ -6,8 +6,8 @@ Run from the repository root:
     python scripts/generate_site.py
 
 Creates:
-  docs/                 Static website for GitHub Pages (/docs)
-  url-map.csv           Old-to-new URL map, written during page generation
+  docs/                 Static website for Vercel
+  url-map.csv           Old-to-new URL map
   generation-summary.txt  Counts and generation notes
 
 All names, prices and copy are fictional and generated for SEO practice.
@@ -21,7 +21,6 @@ import re
 import shutil
 from datetime import date
 from pathlib import Path
-from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE_DIR = ROOT / "docs"
@@ -88,17 +87,20 @@ POSTS = [
 ]
 
 
-def slugify(value: str) -> str:
-    value = value.lower().strip()
-    value = re.sub(r"[^a-z0-9]+", "-", value)
-    return value.strip("-")
-
-
-def write_page(relative_path: str, title: str, description: str, body: str,
-               page_type: str, page_name: str, old_url: str, rows: list[dict]) -> None:
+def write_page(
+    relative_path: str,
+    title: str,
+    description: str,
+    body: str,
+    page_type: str,
+    page_name: str,
+    old_url: str,
+    rows: list[dict],
+) -> None:
     """Write one HTML page and its URL-map row together."""
     destination = SITE_DIR / relative_path.lstrip("/")
     destination.parent.mkdir(parents=True, exist_ok=True)
+
     new_url = "/" + relative_path.lstrip("/")
     if new_url.endswith("index.html"):
         new_url = new_url[:-10]
@@ -108,6 +110,7 @@ def write_page(relative_path: str, title: str, description: str, body: str,
     safe_title = html.escape(title)
     safe_description = html.escape(description)
     canonical = SITE_BASE.rstrip("/") + new_url
+
     page = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -115,6 +118,7 @@ def write_page(relative_path: str, title: str, description: str, body: str,
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{safe_title} | Oak &amp; Elm Furniture</title>
   <meta name="description" content="{safe_description}">
+  <meta name="robots" content="index,follow">
   <link rel="canonical" href="{html.escape(canonical, quote=True)}">
 </head>
 <body>
@@ -136,6 +140,7 @@ def write_page(relative_path: str, title: str, description: str, body: str,
 </html>
 """
     destination.write_text(page, encoding="utf-8")
+
     rows.append({
         "page_type": page_type,
         "page_name": page_name,
@@ -152,30 +157,53 @@ def main() -> None:
     url_rows: list[dict] = []
     all_products = []
 
-    # Homepage: deliberately legacy-style old URL.
+    # Homepage
     home_body = """
       <p>Explore practical furniture for bedrooms, living rooms, dining areas,
       home offices, storage and outdoor spaces.</p>
       <h2>Shop by category</h2><ul>
     """
+
     for name, slug, _ in CATEGORIES:
-        home_body += f'<li><a href="/categories/{slug}/">{html.escape(name)}</a></li>'
-    home_body += "</ul><p>Visit our <a href='/blog/how-to-choose-a-bed-frame/'>furniture journal</a> for useful guides.</p>"
-    write_page(
-        "index.html", "Furniture for Everyday Living",
-        "Explore fictional Oak & Elm furniture categories, products and practical home guides.",
-        home_body, "homepage", "Home",
-        "/index.php?section=home&source=legacy", url_rows
+        home_body += (
+            f'<li><a href="/categories/{slug}/">'
+            f'{html.escape(name)}</a></li>'
+        )
+
+    home_body += (
+        "</ul><p>Visit our "
+        "<a href='/blog/how-to-choose-a-bed-frame/'>"
+        "furniture journal</a> for useful guides.</p>"
     )
 
-    # Category pages. Old paths include query parameters and mixed formats.
+    write_page(
+        "index.html",
+        "Furniture for Everyday Living",
+        "Explore fictional Oak & Elm furniture categories, products and practical home guides.",
+        home_body,
+        "homepage",
+        "Home",
+        "/index.php?section=home&source=legacy",
+        url_rows,
+    )
+
+    # Category pages
     for i, (name, slug, description) in enumerate(CATEGORIES, start=1):
-        category_products = [p for p in PRODUCTS if p[4] == i - 1]
+        category_products = [
+            p for p in PRODUCTS if p[4] == i - 1
+        ]
+
         product_links = "".join(
-            f'<li><a href="/products/{p[1]}/">{html.escape(p[0])}</a> — ${p[3]:.2f}</li>'
+            f'<li><a href="/products/{p[1]}/">'
+            f'{html.escape(p[0])}</a> — ${p[3]:.2f}</li>'
             for p in category_products
         )
-        body = f"<p>{html.escape(description)}</p><h2>Products</h2><ul>{product_links}</ul>"
+
+        body = (
+            f"<p>{html.escape(description)}</p>"
+            f"<h2>Products</h2><ul>{product_links}</ul>"
+        )
+
         old_patterns = [
             f"/Furniture.aspx?CategoryID={i}&Sort=popular",
             f"/catalog/list.php?cat={i}&view=all",
@@ -184,16 +212,27 @@ def main() -> None:
             f"/Furniture/{slug}/?ref=nav",
             f"/browse.php?section=furniture&group={i}",
         ]
+
         old_url = old_patterns[i - 1]
+
         write_page(
-            f"categories/{slug}/index.html", name, description, body,
-            "category", name, old_url, url_rows
+            f"categories/{slug}/index.html",
+            name,
+            description,
+            body,
+            "category",
+            name,
+            old_url,
+            url_rows,
         )
 
-    # Product pages. Legacy product IDs and varied old path styles are intentional.
+    # Product pages
     for idx, (name, slug, product_id, price, category_index) in enumerate(PRODUCTS):
         category_name, category_slug, _ = CATEGORIES[category_index]
-        description = f"{name} from the {category_name.lower()} collection."
+        description = (
+            f"{name} from the {category_name.lower()} collection."
+        )
+
         body = f"""
           <p>{html.escape(description)} Designed for everyday use with a simple,
           versatile look.</p>
@@ -201,8 +240,11 @@ def main() -> None:
           <p><strong>Collection:</strong>
             <a href="/categories/{category_slug}/">{html.escape(category_name)}</a></p>
         """
+
         if idx % 5 == 0:
-            old_url = f"/product-detail.asp?ID={product_id}&ref=category"
+            old_url = (
+                f"/product-detail.asp?ID={product_id}&ref=category"
+            )
         elif idx % 5 == 1:
             old_url = f"/Products/Item{product_id}/"
         elif idx % 5 == 2:
@@ -211,20 +253,30 @@ def main() -> None:
             old_url = f"/Furniture/Products/{slug.upper()}.HTML"
         else:
             old_url = f"/product.aspx?sku=OE-{product_id}"
+
         write_page(
-            f"products/{slug}/index.html", name, description, body,
-            "product", name, old_url, url_rows
+            f"products/{slug}/index.html",
+            name,
+            description,
+            body,
+            "product",
+            name,
+            old_url,
+            url_rows,
         )
+
         all_products.append({
-            "name": name, "slug": slug, "id": product_id,
-            "price": price, "category": category_name
+            "name": name,
+            "slug": slug,
+            "id": product_id,
+            "price": price,
+            "category": category_name,
         })
 
-    # Blog index plus 13 article pages = 14 blog-related pages would make 51.
-    # To keep the agreed total at exactly 50, the 13 posts include the blog landing page:
-    # first post is linked from the homepage and there is no separate /blog/ landing page.
+    # Blog articles: 13 pages, no separate blog landing page.
     for idx, (title, slug) in enumerate(POSTS):
         description = f"A practical Oak & Elm guide: {title.lower()}."
+
         body = f"""
           <p>{html.escape(description)} This fictional article shares straightforward
           ideas to help readers plan a comfortable and useful home.</p>
@@ -234,59 +286,112 @@ def main() -> None:
           <p>Explore our <a href="/categories/storage-furniture/">storage furniture</a>
           and <a href="/categories/living-room-furniture/">living room collection</a>.</p>
         """
+
+      # Contextual internal link to the previously confirmed orphan article.
+        if slug == "wood-finishes-explained":
+            body += (
+                '<p>For more guidance, read our '
+                '<a href="/blog/oak-furniture-care-basics/">'
+                'Oak Furniture Care Basics</a> article.</p>'
+            )
+
         if idx % 4 == 0:
             old_url = f"/Blog/{slug}.html"
         elif idx % 4 == 1:
-            old_url = f"/articles.php?post={220 + idx}&category=home"
+            old_url = (
+                f"/articles.php?post={220 + idx}&category=home"
+            )
         elif idx % 4 == 2:
             old_url = f"/Journal/{slug.upper()}/"
         else:
             old_url = f"/blog-post.asp?id={220 + idx}"
+
         write_page(
-            f"blog/{slug}/index.html", title, description, body,
-            "blog", title, old_url, url_rows
+            f"blog/{slug}/index.html",
+            title,
+            description,
+            body,
+            "blog",
+            title,
+            old_url,
+            url_rows,
         )
 
-    # Write the map from the same rows used while each page was generated.
-    with MAP_FILE.open("w", newline="", encoding="utf-8-sig") as csvfile:
+    # Write URL map
+    with MAP_FILE.open(
+        "w", newline="", encoding="utf-8-sig"
+    ) as csvfile:
         writer = csv.DictWriter(
-            csvfile, fieldnames=["page_type", "page_name", "old_url", "new_url"]
+            csvfile,
+            fieldnames=["page_type", "page_name", "old_url", "new_url"],
         )
         writer.writeheader()
         writer.writerows(url_rows)
 
-    # Sitemap includes every generated HTML page, including the homepage.
-    sitemap_urls = []
-    for row in url_rows:
-        sitemap_urls.append(SITE_BASE.rstrip("/") + row["new_url"])
-    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'
-    sitemap += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    for url in sitemap_urls:
-        sitemap += f"  <url><loc>{html.escape(url)}</loc></url>\n"
-    sitemap += "</urlset>\n"
-    (SITE_DIR / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+    # Sitemap
+    sitemap_urls = [
+        SITE_BASE.rstrip("/") + row["new_url"]
+        for row in url_rows
+    ]
 
-    # A small data file makes the fictional/generated nature transparent.
-    (SITE_DIR / "sample-data.json").write_text(
-        json.dumps({"generated": True, "products": all_products}, indent=2),
-        encoding="utf-8"
+    sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'
+    sitemap += (
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     )
 
+    for url in sitemap_urls:
+        sitemap += (
+            f"  <url><loc>{html.escape(url)}</loc></url>\n"
+        )
+
+    sitemap += "</urlset>\n"
+    (SITE_DIR / "sitemap.xml").write_text(
+        sitemap, encoding="utf-8"
+    )
+    # Robots.txt
+    robots_txt = (
+        "User-agent: *\n"
+        "Allow: /\n\n"
+        f"Sitemap: {SITE_BASE.rstrip('/')}/sitemap.xml\n"
+    )
+    (SITE_DIR / "robots.txt").write_text(
+        robots_txt,
+        encoding="utf-8",
+    )
+    # Fictional sample data
+    (SITE_DIR / "sample-data.json").write_text(
+        json.dumps(
+            {"generated": True, "products": all_products},
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+    # Generation summary
     counts = {}
     for row in url_rows:
-        counts[row["page_type"]] = counts.get(row["page_type"], 0) + 1
+        counts[row["page_type"]] = (
+            counts.get(row["page_type"], 0) + 1
+        )
+
     summary = [
         "Oak & Elm Furniture - generation summary",
         f"Generated on: {date.today().isoformat()}",
         "Data status: Fictional sample content generated by scripts/generate_site.py",
         f"Total HTML pages: {len(url_rows)}",
-        "Page counts: " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items())),
+        "Page counts: " + ", ".join(
+            f"{k}={v}" for k, v in sorted(counts.items())
+        ),
         f"URL map rows (excluding header): {len(url_rows)}",
         "Sitemap: docs/sitemap.xml",
         "Website output: docs/",
         "Hosting: Vercel. Canonical URLs and sitemap use the final Vercel domain.",
     ]
-    SUMMARY_FILE.write_text("\n".join(summary) + "\n", encoding="utf-8")
+
+    SUMMARY_FILE.write_text(
+        "\n".join(summary) + "\n",
+        encoding="utf-8",
+    )
 
     print(f"Generated {len(url_rows)} pages.")
     print(f"URL map: {MAP_FILE}")
