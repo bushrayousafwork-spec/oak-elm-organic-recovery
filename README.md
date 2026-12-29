@@ -373,3 +373,34 @@ Run from the project root:
 5. "python scripts/verify_all_task4_redirects.py"
 
 Scope note: This is a simulated migration project. The original legacy domain is unavailable, so the results verify the current Vercel deployment, not historical redirects on the original domain.
+
+Task 5 – Review of 19 Host-Mitigated Legacy URLs
+
+1. Objective
+
+Reviewed all 19 legacy URLs that returned HTTP 403 during the Task 3 audit. The purpose was to decide whether each URL should redirect to its mapped replacement or remain blocked.
+
+2. Evidence and Validation
+
+- Matched all 19 legacy URLs against "url-map.csv" (19/19 exact matches).
+- Confirmed all 19 mapped destination HTML files exist.
+- Confirmed destination page types: 13 products, 3 blogs, 2 categories and 1 homepage.
+- Created an individual decision reason for every URL in the Task 5 decision log.
+
+3. Decisions
+
+- Redirect: 19 URLs.
+- Stay blocked: 0 URLs.
+- Each URL is assigned to its mapped destination because the replacement is available and the mapping is recorded in the migration URL map.
+- The Task 3 HTTP 403 responses were attributed to host mitigation, not confirmed missing source pages.
+
+4. Evidence Limitation
+
+The original legacy domain and historical source content are unavailable. Therefore, historical content equivalence and original server behaviour could not be independently verified. The 403 response must not be interpreted as proof that a legacy page was missing.
+
+5. Evidence File
+
+- "evidence/task-5/Task_5_19_Mitigated_URL_Decision_Log.csv"
+
+These are documented migration decisions. They do not represent a new redirect deployment or independent live verification of the 19 legacy URLs.
+
