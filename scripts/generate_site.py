@@ -287,12 +287,43 @@ def main() -> None:
           and <a href="/categories/living-room-furniture/">living room collection</a>.</p>
         """
 
-      # Contextual internal link to the previously confirmed orphan article.
+        # Contextual internal link to the previously confirmed orphan article.
         if slug == "wood-finishes-explained":
             body += (
                 '<p>For more guidance, read our '
                 '<a href="/blog/oak-furniture-care-basics/">'
                 'Oak Furniture Care Basics</a> article.</p>'
+            )
+
+        contextual_links = {
+            "comfortable-home-office": ("Bookcase Styling for Beginners", "bookcase-styling-beginners", "A well-organised workspace also benefits from practical bookcase storage. Explore our guide to"),
+            "guide-to-sofa-fabrics": ("Furniture Layout Tips for Open Spaces", "open-plan-furniture-layout", "When choosing sofa fabrics, consider how the sofa will fit into your room. See our guide to"),
+            "dining-table-size-guide": ("How to Measure a Room Before Buying", "measure-room-before-buying", "Before choosing a dining table, learn how to measure your available space in our guide to"),
+            "bookcase-styling-beginners": ("Setting Up a Comfortable Home Office", "comfortable-home-office", "A bookcase can also support an organised workspace. Read our guide to"),
+            "measure-room-before-buying": ("Choosing the Right Dining Table Size", "dining-table-size-guide", "Room measurements are especially useful when selecting a dining table. Continue with our guide to"),
+            "oak-furniture-care-basics": ("Wood Finishes Explained", "wood-finishes-explained", "Understanding different wood finishes can help you care for furniture. Read our guide to"),
+            "open-plan-furniture-layout": ("A Simple Guide to Sofa Fabrics", "guide-to-sofa-fabrics", "Sofa material is another important part of planning an open living space. Explore our guide to"),
+            "practical-entryway-storage": ("Small Bedroom Storage Ideas", "small-bedroom-storage-ideas", "Smart storage choices can help throughout the home. See our ideas for"),
+            "small-bedroom-storage-ideas": ("Entryway Storage That Works", "practical-entryway-storage", "For more practical storage inspiration, explore our guide to"),
+            "small-patio-furniture-guide": ("Furniture Layout Tips for Open Spaces", "open-plan-furniture-layout", "Planning furniture placement matters outdoors too. Explore our guide to"),
+            "style-a-coffee-table": ("A Simple Guide to Sofa Fabrics", "guide-to-sofa-fabrics", "A coffee table works best as part of a balanced living-room arrangement. Read our guide to"),
+        }
+        if slug in contextual_links:
+            target_title, target_slug, intro = contextual_links[slug]
+            body += (
+                f'<p>{intro} '
+                f'<a href="/blog/{target_slug}/">{html.escape(target_title)}</a>.</p>'
+            )
+
+        extra_links = {
+            "open-plan-furniture-layout": ("Making a Small Patio Feel Welcoming", "small-patio-furniture-guide", "For ideas on arranging furniture in another type of space, explore"),
+            "guide-to-sofa-fabrics": ("How to Style a Coffee Table", "style-a-coffee-table", "To complete your living-room arrangement, read our guide on"),
+        }
+        if slug in extra_links:
+            target_title, target_slug, intro = extra_links[slug]
+            body += (
+                f'<p>{intro} '
+                f'<a href="/blog/{target_slug}/">{html.escape(target_title)}</a>.</p>'
             )
 
         if idx % 4 == 0:
