@@ -456,7 +456,7 @@ The primary link comparison uses the 10 December 2026 Screaming Frog 25.2 All In
 | Missing titles | 0 | 0 | No change |
 | Missing meta descriptions | 0 | 0 | No change |
 | Missing H1 headings | 0 | 0 | No change |
-| Explicit index,follow Meta Robots | 0/38 | 51/51 | Added to all 51 pages |
+| Explicit index, follow Meta Robots | 0/38 explicit directives; pages were indexable by default (no evidence of noindex) | 51/51 pages explicity set to index, follow | Explicit directive added to all 51 pages; baseline pages were not treated as blocked |
 Previously migrated URLs | 19 returned HTTP 403 (host mitigation)  | 19 returned HTTP; all mapped destinations returned HTTP 200 | 19 redirected and destination-verified
 | Crawl mode | Spider | Spider | Same mode |
 | Screaming Frog version | 25.2 | Not independently verified | Equivalence unconfirmed |
