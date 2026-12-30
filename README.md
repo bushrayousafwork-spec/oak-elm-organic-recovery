@@ -442,25 +442,27 @@ The 12 blog articles previously identified as orphan pages now have internal inb
 
 The primary link comparison uses the 10 December 2026 Screaming Frog 25.2 All Inlinks export (297 records) and the 30 December 2026 live-site crawl (426 records). Both crawls were performed in Spider mode. The 30 December software version could not be independently verified from the retained export evidence, so exact version equivalence is not claimed.
 
-Metric| 10 December 2026| 30 December 2026| Change
-Internal HTML URLs| 38| 51| +13
-All Inlinks records| 297| 426| +129
-Unique source URLs| 38| 51| +13
-Unique destination URLs| 38| 51| +13
-All Inlinks records returning HTTP 200| 297| 426| +129
-HTML Canonical records| 38| 51| +13
-Hyperlink records| 259| 375| +116
-Indexable HTML URLs| 38/38| 51/51| 100% in both; 13 more URLs
-HTTP 200 HTML URLs| 38/38| 51/51| 100% in both; 13 more URLs
-Missing titles| 0| 0| No change
-Missing meta descriptions| 0| 0| No change
-Missing H1 headings| 0| 0| No change
-Blank Meta Robots field| 38/38| 0/51| 38 fewer blank fields
-Explicit index,follow Meta Robots| 0/38| 51/51| Added to all 51 pages
-Crawl mode| Spider| Spider| Same mode
-Screaming Frog version| 25.2| Not independently verified| Version equivalence unconfirmed
-JavaScript rendering settings| Historical setting unavailable| Historical setting unavailable| Cannot verify equivalence
-Include/Exclude filters| Historical settings unavailable| Historical settings unavailable| Cannot verify equivalence
+| Metric | 10 December 2026 | 30 December 2026 | Change |
+|---|---:|---:|---|
+| Internal HTML URLs | 38 | 51 | +13 |
+| All Inlinks records | 297 | 426 | +129 |
+| Unique source URLs | 38 | 51 | +13 |
+| Unique destination URLs | 38 | 51 | +13 |
+| All Inlinks records returning HTTP 200 | 297 | 426 | +129 |
+| HTML Canonical records | 38 | 51 | +13 |
+| Hyperlink records | 259 | 375 | +116 |
+| Indexable HTML URLs | 38/38 | 51/51 | 13 more URLs; 100% both |
+| HTTP 200 HTML URLs | 38/38 | 51/51 | 13 more URLs; 100% both |
+| Missing titles | 0 | 0 | No change |
+| Missing meta descriptions | 0 | 0 | No change |
+| Missing H1 headings | 0 | 0 | No change |
+| Blank Meta Robots field | 38/38 | 0/51 | 38 fewer blank fields |
+| Explicit index,follow Meta Robots | 0/38 | 51/51 | Added to all 51 pages |
+| Crawl mode | Spider | Spider | Same mode |
+| Screaming Frog version | 25.2 | Not independently verified | Equivalence unconfirmed |
+| JavaScript rendering settings | Historical setting not retained | Historical equivalence cannot be verified | Cannot confirm |
+| Include/Exclude filters | Historical settings not retained | Historical equivalence cannot be verified | Cannot confirm |
+| Actual GA4/GSC traffic comparison | Not available | Not available | Not measured |
 
 Journal hub impact: The new crawlable "/blog/" hub linked to all 13 blog articles, improving their internal discovery and contributing to the increase from 297 to 426 All Inlinks records. The 129-record increase includes 116 additional Hyperlink records and 13 additional HTML Canonical records.
 
