@@ -1,0 +1,7 @@
+Task 5 - Redirect Verification
+Date: 30 December 2026
+Test method: Python HEAD requests with automatic redirect following disabled.
+Result: 19/19 mapped URLs returned HTTP 307.
+Each Location header pointed to its mapped destination path.
+A separate follow-up test confirmed all 19 final destination URLs returned HTTP 200.
+Note: Tests were performed on the current Vercel practice host because the original legacy host was unavailable. This verifies the deployed practice-site rules, not historical redirects on the original host.

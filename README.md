@@ -484,3 +484,7 @@ The simulated traffic baseline (1 September to 29 November 2026) remains illustr
 
 These results demonstrate live-site crawl discovery, HTTP responses, indexability directives and internal-link improvements. They do not prove that Google has indexed the pages or that organic traffic has increased. Google Search Console confirmation and historical legacy-domain redirect behaviour remain outside the available evidence.
 
+
+### Task 5 Redirect Verification
+
+On 30 December 2026, all 19 remaining mapped URL patterns returned HTTP 307. Each Location header pointed to its mapped destination path. A separate follow-up test confirmed all 19 final destination URLs returned HTTP 200. The test was performed on the current Vercel practice host because the original legacy host was unavailable; it does not establish historical redirect behaviour on the original host. Evidence: `evidence/task-5/Task_5_Redirect_Verification_30_Dec_2026.txt`.
