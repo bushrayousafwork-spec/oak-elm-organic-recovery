@@ -128,7 +128,7 @@ def write_page(
       <a href="/categories/bedroom-furniture/">Bedroom</a> |
       <a href="/categories/living-room-furniture/">Living Room</a> |
       <a href="/categories/dining-furniture/">Dining</a> |
-      <a href="/blog/how-to-choose-a-bed-frame/">Journal</a>
+      <a href="/blog/">Journal</a>
     </nav>
   </header>
   <main>
@@ -172,7 +172,7 @@ def main() -> None:
 
     home_body += (
         "</ul><p>Visit our "
-        "<a href='/blog/how-to-choose-a-bed-frame/'>"
+        "<a href='/blog/'>"
         "furniture journal</a> for useful guides.</p>"
     )
 
@@ -347,6 +347,27 @@ def main() -> None:
             old_url,
             url_rows,
         )
+# Journal hub: discover all blog articles from one crawlable page
+    journal_body = "<p>Explore all our practical furniture guides.</p><ul>"
+
+    for post_title, post_slug in POSTS:
+        journal_body += (
+            f'<li><a href="/blog/{post_slug}/">'
+            f'{html.escape(post_title)}</a></li>'
+        )
+
+    journal_body += "</ul>"
+
+    write_page(
+        "blog/index.html",
+        "Furniture Journal",
+        "Practical furniture guides, buying advice and home styling ideas.",
+        journal_body,
+        "blog_hub",
+        "Furniture Journal",
+        "",
+        [],
+    )
 
     # Write URL map
     with MAP_FILE.open(
@@ -364,6 +385,8 @@ def main() -> None:
         SITE_BASE.rstrip("/") + row["new_url"]
         for row in url_rows
     ]
+
+    sitemap_urls.append(SITE_BASE.rstrip("/") + "/blog/")
 
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n'
     sitemap += (
