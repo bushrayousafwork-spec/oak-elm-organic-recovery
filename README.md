@@ -456,7 +456,6 @@ The primary link comparison uses the 10 December 2026 Screaming Frog 25.2 All In
 | Missing titles | 0 | 0 | No change |
 | Missing meta descriptions | 0 | 0 | No change |
 | Missing H1 headings | 0 | 0 | No change |
-| Blank Meta Robots field | 38/38 | 0/51 | 38 fewer blank fields |
 | Explicit index,follow Meta Robots | 0/38 | 51/51 | Added to all 51 pages |
 | Crawl mode | Spider | Spider | Same mode |
 | Screaming Frog version | 25.2 | Not independently verified | Equivalence unconfirmed |
