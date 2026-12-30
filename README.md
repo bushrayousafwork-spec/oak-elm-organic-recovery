@@ -440,25 +440,47 @@ The 12 blog articles previously identified as orphan pages now have internal inb
 
 ### 4. Before-and-After Comparison
 
-| Metric | Earlier crawl | 30 December crawl |
-|---|---:|---:|
-| Internal HTML URLs | 38 | 51 |
-| Previously confirmed orphan blog pages | 12 | 0 with zero inlinks |
-| HTTP 200 responses | 38 discovered HTML URLs | 51/51 |
-| Indexable HTML URLs | 38 discovered HTML URLs | 51/51 |
-| Missing titles, descriptions or H1 | 1 sitemap XML record (not an HTML page) | 0 HTML pages |
+The primary link comparison uses the 10 December 2026 Screaming Frog 25.2 All Inlinks export and the 30 December 2026 live-site crawl. The 7 December Screaming Frog 24.2 export (443 records) is excluded because it was generated using a different software version.
 
-The increase from 38 to 51 discovered HTML URLs represents 13 additional URLs discovered by the crawl after the Journal hub was introduced. The sitemap XML file is not an HTML page and is excluded from HTML title, description and H1 checks.
+| Metric | 10 December 2026 | 30 December 2026 |
+|---|---:|---:|
+| Internal HTML URLs (supporting Internal exports) | 38 | 51 |
+| All Inlinks records | 297 | 426 |
+| Unique source URLs | 38 | 51 |
+| Unique destination URLs | 38 | 51 |
+| All Inlinks records returning HTTP 200 | 297 | 426 |
+| HTML Canonical records | 38 | 51 |
+| Hyperlink records | 259 | 375 |
+| Indexable HTML URLs (Internal exports) | 38/38 | 51/51 |
+| HTTP 200 HTML URLs (Internal exports) | 38/38 | 51/51 |
+| Missing titles | 0 | 0 |
+| Missing meta descriptions | 0 | 0 |
+| Missing H1 headings | 0 | 0 |
+| Blank Meta Robots field | 38/38 | 0/51 |
+| Explicit index,follow Meta Robots | 0/38 | 51/51 |
+
+The 12 orphan blog pages were individually confirmed in the Task 2 diagnosis. They were not represented in the 10 December 38-row Internal export, so its zero-inlink count does not prove that no orphan pages existed. In the 30 December crawl, all 12 previously confirmed orphan blog destinations had incoming internal hyperlinks. The All Inlinks export records 26 inbound hyperlink records to these 12 destinations; all 26 returned HTTP 200 and were marked crawlable and follow.
+
+The All Inlinks record count increased by 129: 116 additional Hyperlink records and 13 additional HTML Canonical records. The current crawl also discovered 13 more HTML URLs. These are observed crawl differences and should not be interpreted as proof that 116 links were independently added without any change in crawl scope.
+
+Blank Meta Robots fields in the earlier export do not mean noindex. The comparison records the addition of explicit index,follow directives on all current HTML pages. Titles, descriptions and H1 headings were complete in both Internal exports.
 
 ### 5. Evidence Files
 
-- `evidence/task-5/Task_5_19_Mitigated_URL_Decision_Log.csv`
-- `evidence/task-5/Task_5_After_Journal_Hub_Internal_HTML.csv`
-- `evidence/task-5/Task_5_After_Journal_Hub_All_Inlinks.csv`
+- `oak-elm-organic-internal_all.csv` - earlier 38-row Internal export, retained as supporting context.
+- `oak-elm-organic-recovery-10-Dec-2-all_inlinks.csv` - 10 December Screaming Frog 25.2 All Inlinks export (297 records).
+- `evidence/task-5/Task_5_After_Journal_Hub_Internal_HTML.csv` - 30 December Internal HTML export (51 rows).
+- `evidence/task-5/Task_5_After_Journal_Hub_All_Inlinks.csv` - 30 December All Inlinks export (426 records).
+- `evidence/task-5/Task_5_19_Mitigated_URL_Decision_Log.csv` - URL-by-URL decision record.
+
 
 ### 6. Methodology and Limitations
 
-The earlier crawl recorded 38 Internal HTML URLs. The 30 December crawl used Screaming Frog Spider mode against the live Vercel practice site. The original crawler configuration file was not available, so identical settings across both crawls cannot be independently established.
+The 10 December baseline All Inlinks export was generated using Screaming Frog 25.2 and contains 297 records. The 30 December crawl was performed in Screaming Frog Spider mode against the live Vercel practice site. The original crawler configuration file and complete settings for both dates were not available, so identical settings cannot be independently established. The 10 December Internal export contains 38 rows and is supporting context; the 25.2 All Inlinks export is used for the link-record comparison.
+
+The 12 orphan pages are compared using the individual Task 2 orphan audit and the 30 December crawl evidence, not by treating the 10 December 38-row Internal export as a complete representation of all 50 sitemap pages.
+
+The simulated traffic baseline (1 September to 29 November 2026) remains illustrative training data: 9,000 organic sessions, 168,000 impressions, 8,400 clicks, 5.0% CTR and average position 18.0. No actual GA4 or Google Search Console data was available, so no measured traffic recovery or ranking improvement is claimed.
 
 These results demonstrate live-site crawl discovery, HTTP responses, indexability directives and internal-link improvements. They do not prove that Google has indexed the pages or that organic traffic has increased. Google Search Console confirmation and historical legacy-domain redirect behaviour remain outside the available evidence.
 
