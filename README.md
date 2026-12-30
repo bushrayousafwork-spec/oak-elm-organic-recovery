@@ -440,7 +440,7 @@ The 12 blog articles previously identified as orphan pages now have internal inb
 
 ### 4. Before-and-After Comparison
 
-The primary link comparison uses the 10 December 2026 Screaming Frog 25.2 All Inlinks export and the 30 December 2026 live-site crawl. The 7 December Screaming Frog 24.2 export (443 records) is excluded because it was generated using a different software version.
+The primary link comparison uses the 10 December 2026 Screaming Frog 25.2 All Inlinks export (297 records) and the 30 December 2026 live-site crawl (426 records). Both crawls were performed in Spider mode. The 30 December software version could not be independently verified from the retained export evidence, so exact version equivalence is not claimed.
 
 | Metric | 10 December 2026 | 30 December 2026 |
 |---|---:|---:|
@@ -458,12 +458,26 @@ The primary link comparison uses the 10 December 2026 Screaming Frog 25.2 All In
 | Missing H1 headings | 0 | 0 |
 | Blank Meta Robots field | 38/38 | 0/51 |
 | Explicit index,follow Meta Robots | 0/38 | 51/51 |
+| Crawl mode | Spider | Spider |
+| Screaming Frog version | 25.2 | Not independently verified |
+| JavaScript rendering settings | Historical setting not retained | Historical equivalence cannot be verified |
+| Include/Exclude filters | Historical settings not retained | Historical equivalence cannot be verified |
+| Missing titles, descriptions and H1 | 0 | 0 |
+| Actual GA4/GSC traffic comparison | Not available | Not available |
 
 The 12 orphan blog pages were individually confirmed in the Task 2 diagnosis. They were not represented in the 10 December 38-row Internal export, so its zero-inlink count does not prove that no orphan pages existed. In the 30 December crawl, all 12 previously confirmed orphan blog destinations had incoming internal hyperlinks. The All Inlinks export records 26 inbound hyperlink records to these 12 destinations; all 26 returned HTTP 200 and were marked crawlable and follow.
 
-The All Inlinks record count increased by 129: 116 additional Hyperlink records and 13 additional HTML Canonical records. The current crawl also discovered 13 more HTML URLs. These are observed crawl differences and should not be interpreted as proof that 116 links were independently added without any change in crawl scope.
+The All Inlinks record count increased by 129: 116 additional Hyperlink records and 13 additional HTML Canonical records. The Journal hub was added as a new crawlable HTML page and linked to all 13 blog articles. This improved discovery and internal linking, including links to the 12 previously confirmed orphan articles. The current crawl discovered 13 more HTML URLs. These observed differences should not be interpreted as proof that 116 links were independently added without any change in crawl scope.
+
+
+
+**Historical context:** The 7 December 2026 Screaming Frog v24.2 export contained 443 All Inlinks records. It is not used as the primary comparison because the 10 December v25.2 export is the closest pre-change crawl. The version difference is a known caveat.
 
 Blank Meta Robots fields in the earlier export do not mean noindex. The comparison records the addition of explicit index,follow directives on all current HTML pages. Titles, descriptions and H1 headings were complete in both Internal exports.
+
+
+
+**Items that did not change:** Missing titles, meta descriptions and H1 headings remained at zero because these issues were not present in either measured Internal export. Actual organic traffic and Google indexing status were not re-measured because real GA4/GSC data was unavailable; these are unmeasured, not unchanged results. The original legacy host also remains unavailable, so its historical redirect behaviour could not be re-tested. On the current Vercel practice host, the 19 mapped patterns were verified as HTTP 307 with final destinations returning HTTP 200.
 
 ### 5. Evidence Files
 
@@ -476,7 +490,7 @@ Blank Meta Robots fields in the earlier export do not mean noindex. The comparis
 
 ### 6. Methodology and Limitations
 
-The 10 December baseline All Inlinks export was generated using Screaming Frog 25.2 and contains 297 records. The 30 December crawl was performed in Screaming Frog Spider mode against the live Vercel practice site. The original crawler configuration file and complete settings for both dates were not available, so identical settings cannot be independently established. The 10 December Internal export contains 38 rows and is supporting context; the 25.2 All Inlinks export is used for the link-record comparison.
+The 10 December baseline All Inlinks export was generated using Screaming Frog 25.2 and contains 297 records. The 30 December crawl was performed in Screaming Frog Spider mode against the live Vercel practice site. The original crawler configuration file and complete settings for both dates were not available, so identical settings cannot be independently established. Both runs are identified as Spider mode, but historical JavaScript rendering and Include/Exclude filter settings could not be recovered. Therefore, the comparison is transparent and descriptive, not a claim that every crawl setting was identical. The 10 December Internal export contains 38 rows and is supporting context; the 25.2 All Inlinks export is used for the link-record comparison.
 
 The 12 orphan pages are compared using the individual Task 2 orphan audit and the 30 December crawl evidence, not by treating the 10 December 38-row Internal export as a complete representation of all 50 sitemap pages.
 
