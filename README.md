@@ -404,3 +404,61 @@ The original legacy domain and historical source content are unavailable. Theref
 
 These are documented migration decisions. They do not represent a new redirect deployment or independent live verification of the 19 legacy URLs.
 
+
+
+## Task 5 - Second Deployment and Crawl Validation
+
+### 1. Objective
+
+Deploy a crawlable Journal hub and validate the internal linking and on-page recovery work through a fresh Screaming Frog Spider crawl of the live Vercel practice site.
+
+### 2. Deployment Changes
+
+- Added a crawlable Journal hub at `/blog/`.
+- Added links to all 13 blog articles from the hub.
+- Updated the global Journal navigation and homepage Journal link to point to `/blog/`.
+- Added the hub URL to the XML sitemap, increasing the sitemap from 50 to 51 URLs.
+- The legacy URL map remains at 50 mappings; the new hub is not a legacy URL mapping.
+
+### 3. Live Crawl Results
+
+A Screaming Frog Spider crawl of the live Vercel practice site was recorded on 30 December 2026 at approximately 01:59 UTC.
+
+- Internal HTML URLs discovered: 51, compared with 38 in the earlier recorded crawl.
+- HTTP 200 responses: 51/51.
+- Indexable HTML URLs: 51/51.
+- Meta robots `index,follow`: 51/51.
+- URLs with zero inlinks: 0.
+- Missing titles: 0.
+- Missing meta descriptions: 0.
+- Missing H1 headings: 0.
+- Duplicate titles: 0.
+- Duplicate meta descriptions: 0.
+- Crawl depth: 1 URL at depth 0, 7 at depth 1 and 43 at depth 2.
+
+The 12 blog articles previously identified as orphan pages now have internal inbound links in the live crawl. The All Inlinks export contains 26 inbound hyperlink records to these 12 destinations; all 26 records returned HTTP 200 and were marked crawlable and follow.
+
+### 4. Before-and-After Comparison
+
+| Metric | Earlier crawl | 30 December crawl |
+|---|---:|---:|
+| Internal HTML URLs | 38 | 51 |
+| Previously confirmed orphan blog pages | 12 | 0 with zero inlinks |
+| HTTP 200 responses | 38 discovered HTML URLs | 51/51 |
+| Indexable HTML URLs | 38 discovered HTML URLs | 51/51 |
+| Missing titles, descriptions or H1 | 1 sitemap XML record (not an HTML page) | 0 HTML pages |
+
+The increase from 38 to 51 discovered HTML URLs represents 13 additional URLs discovered by the crawl after the Journal hub was introduced. The sitemap XML file is not an HTML page and is excluded from HTML title, description and H1 checks.
+
+### 5. Evidence Files
+
+- `evidence/task-5/Task_5_19_Mitigated_URL_Decision_Log.csv`
+- `evidence/task-5/Task_5_After_Journal_Hub_Internal_HTML.csv`
+- `evidence/task-5/Task_5_After_Journal_Hub_All_Inlinks.csv`
+
+### 6. Methodology and Limitations
+
+The earlier crawl recorded 38 Internal HTML URLs. The 30 December crawl used Screaming Frog Spider mode against the live Vercel practice site. The original crawler configuration file was not available, so identical settings across both crawls cannot be independently established.
+
+These results demonstrate live-site crawl discovery, HTTP responses, indexability directives and internal-link improvements. They do not prove that Google has indexed the pages or that organic traffic has increased. Google Search Console confirmation and historical legacy-domain redirect behaviour remain outside the available evidence.
+
