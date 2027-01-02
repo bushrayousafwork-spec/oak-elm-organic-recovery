@@ -3,7 +3,7 @@ import urllib.request
 import urllib.error
 import urllib.parse
 
-BASE = "https://oak-elm-organic-recovery-git-task-4-deployment-bushrayousafwork.vercel.app"
+BASE = "https://oak-elm-organic-recovery.vercel.app"
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):

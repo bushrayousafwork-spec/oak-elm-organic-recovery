@@ -3,7 +3,7 @@ import urllib.request
 import urllib.error
 import urllib.parse
 
-BASE = "https://oak-elm-organic-recovery-git-task-4-deployment-bushrayousafwork.vercel.app"
+BASE = "https://oak-elm-organic-recovery.vercel.app"
 LOG = "evidence/task-4/Task_4_19_Mitigated_URL_Decision_Log.csv"
 OUTPUT = "evidence/task-4/Task_4_19_Redirect_Verification.csv"
 
