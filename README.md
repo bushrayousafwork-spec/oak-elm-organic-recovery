@@ -84,7 +84,7 @@ The 19 URLs returning 403 require investigation of the current host's access res
 Redirect verification method: Each of the 50 legacy paths was checked individually using its HTTP response and recorded final URL and redirect-hop count. No path returned an HTTP 3xx response, and all recorded hop counts were zero. Therefore, no redirect chains, loops, or homepage redirects were found in this current-host test. Per-URL hop counts are documented in the Redirect Hops column of the Redirect_Audit tab in Oak_Elm_Task_3_Audit_Diagnosis.xlsx.
 
 3. Legacy URL Indexability and HTTP Status Audit
-4. 
+
 All 50 simulated legacy URL paths were tested against the current Vercel practice host on 19 December 2026.
 Audit summary:
 31 URLs returned HTTP 404 (Not Found).
@@ -279,7 +279,7 @@ Allow: /
 
 Sitemap: https://oak-elm-organic-recovery.vercel.app/sitemap.xml
 No Disallow directive was found. Therefore, no robots.txt crawl restriction is declared in this file.
-3. Prioritised Fix List and Modelled Traffic Exposure
+4. Prioritised Fix List and Modelled Traffic Exposure
 The traffic figures use an equal-share planning assumption of 180 sessions per URL, calculated from 9,000 organic sessions across 50 URLs during the 90-day baseline.
 These are modelled exposure estimates, not measured URL-level performance or confirmed traffic losses.
 Priority
@@ -303,7 +303,7 @@ Traffic estimation note
 The calculation is:
 9,000 organic sessions ÷ 50 URLs = 180 estimated sessions per URL
 The estimates may overlap and must not be added together as total lost traffic. They are planning estimates only, not measured URL-level performance.
-4. Project Scope and Limitations
+5. Project Scope and Limitations
 This is a simulated migration exercise. The original legacy host/domain does not exist. Therefore, the 404 and 403 responses represent tests against the current Vercel practice host only, not verified historical responses from a former website.
 The redirect destinations listed in the audit workbook are proposed mappings from url-map.csv. They are not live redirects observed during the audit. The 403 responses indicate denied requests and do not prove that the underlying pages are missing. The external index checker results are not a substitute for Google Search Console confirmation.
 
@@ -435,6 +435,14 @@ A Screaming Frog Spider crawl of the live Vercel practice site was recorded on 3
 - Duplicate titles: 0.
 - Duplicate meta descriptions: 0.
 - Crawl depth: 1 URL at depth 0, 7 at depth 1 and 43 at depth 2.
+- All Inlinks records: 426, compared with 297 in the baseline.
+Hyperlink records: 375, compared with 259.
+HTML canonical records: 51, compared with 38.
+Zero pages with zero inlinks.
+Zero missing titles, meta descriptions and H1 headings.
+12 previously orphaned articles were linked through the Journal hub.
+
+
 
 The 12 blog articles previously identified as orphan pages now have internal inbound links in the live crawl. The All Inlinks export contains 26 inbound hyperlink records to these 12 destinations; all 26 records returned HTTP 200 and were marked crawlable and follow.
 
@@ -490,6 +498,7 @@ Blank Meta Robots fields in the earlier export do not mean noindex. The comparis
 - `evidence/task-5/Task_5_After_Journal_Hub_All_Inlinks.csv` - 30 December All Inlinks export (426 records).
 - `evidence/task-5/Task_5_19_Mitigated_URL_Decision_Log.csv` - URL-by-URL decision record.
 
+These are documented migration decisions, not a separate redirect deployment. The 19 URL patterns were subsequently reverified against the live Vercel practice domain on 2 January 2027, as documented in the latest redirect verification evidence. This does not establish historical redirect behaviour on the unavailable original legacy domain.
 
 ### 6. Methodology and Limitations
 
